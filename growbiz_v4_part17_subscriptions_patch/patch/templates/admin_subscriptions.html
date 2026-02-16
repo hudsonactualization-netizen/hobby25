@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Subscriptions • GrowBiz</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+<header class="topbar"><div class="container">
+  <div class="title">Subscriptions</div>
+  <div class="small"><a href="/admin" style="color:inherit">Back</a> • <a href="/admin/audit" style="color:inherit">Audit</a> • <a href="/logout" style="color:inherit">Logout</a></div>
+</div></header>
+
+<main class="container">
+  <section class="card">
+    <h2>Create / Activate subscription</h2>
+    {% if msg %}<div class="alert ok">{{ msg }}</div>{% endif %}
+    {% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+    <form method="post" action="/admin/subscriptions/create" class="row" style="flex-wrap:wrap">
+      <input name="client_id" placeholder="CL-0001" required style="min-width:160px"/>
+      <select name="plan">
+        {% for p in plans %}
+          <option value="{{ p['name'] }}">{{ p['name'] }} (KES {{ p['amount_kes'] }} / {{ p['period'] }})</option>
+        {% endfor %}
+      </select>
+      <select name="period">
+        <option value="month">month</option>
+        <option value="year">year</option>
+      </select>
+      <button class="btn" type="submit">Create/Activate</button>
+    </form>
+    <p class="small muted">If subscription exists, it reactivates and resets next_due.</p>
+  </section>
+
+  <section class="card">
+    <h2>Subscriptions</h2>
+    <div class="tableWrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Client</th><th>Plan</th><th>Status</th><th>Period</th><th>KES</th><th>Started</th><th>Next due</th><th>Last paid</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for s in subs %}
+          <tr>
+            <td class="small">#{{ s["id"] }}</td>
+            <td class="small">{{ s["client_id"] }}</td>
+            <td class="small"><b>{{ s["plan"] }}</b></td>
+            <td class="small"><span class="badge">{{ s["status"] }}</span></td>
+            <td class="small">{{ s["period"] }}</td>
+            <td class="small">{{ s["amount_kes"] }}</td>
+            <td class="small">{{ s["started_at_utc"] }}</td>
+            <td class="small">{{ s["next_due_utc"] or "" }}</td>
+            <td class="small">{{ s["last_paid_utc"] or "" }}</td>
+            <td class="small">
+              <form method="post" action="/admin/subscriptions/mark_paid" style="display:inline">
+                <input type="hidden" name="sub_id" value="{{ s['id'] }}"/>
+                <button class="btn ghost" type="submit">Mark paid</button>
+              </form>
+              <form method="post" action="/admin/subscriptions/cancel" style="display:inline">
+                <input type="hidden" name="sub_id" value="{{ s['id'] }}"/>
+                <button class="btn ghost" type="submit">Cancel</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body></html>

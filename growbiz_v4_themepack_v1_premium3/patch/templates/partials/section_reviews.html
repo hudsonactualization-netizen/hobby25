@@ -1,0 +1,25 @@
+<section id="reviews" class="mx-auto max-w-6xl px-4 py-12">
+  <div class="flex items-end justify-between gap-6">
+    <div>
+      <h2 class="text-2xl md:text-3xl font-bold">Reviews</h2>
+      <p class="mt-2 text-[{{ theme.colors.muted }}]">What customers are saying.</p>
+    </div>
+    {% if business.google_review_link %}
+    <a href="{{ business.google_review_link }}" class="hidden md:inline-flex rounded-xl px-4 py-2 bg-[{{ theme.colors.primary }}] text-white font-semibold hover:opacity-95">Leave a review</a>
+    {% endif %}
+  </div>
+  <div class="mt-8 grid gap-4 md:grid-cols-3">
+    {% for r in reviews.items %}
+    <div class="rounded-2xl border border-[{{ theme.colors.border }}] bg-[{{ theme.colors.surface }}] p-5 shadow-sm">
+      <div class="text-sm text-[{{ theme.colors.muted }}]">“{{ r.text }}”</div>
+      <div class="mt-4 font-semibold">{{ r.name }}</div>
+      {% if r.meta %}<div class="text-xs text-[{{ theme.colors.muted }}]">{{ r.meta }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% if business.google_review_link %}
+  <div class="mt-8 md:hidden">
+    <a href="{{ business.google_review_link }}" class="inline-flex rounded-xl px-4 py-3 bg-[{{ theme.colors.primary }}] text-white font-semibold hover:opacity-95 w-full justify-center">Leave a review</a>
+  </div>
+  {% endif %}
+</section>

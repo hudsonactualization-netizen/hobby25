@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Admin Config</h1>
+    <p class="muted">Change pricing + feature toggles without editing code.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/app">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Pricing</div>
+  <form method="post" action="/admin/config/save" class="form">
+    <label class="muted">Pro price (KES)</label>
+    <input type="number" name="pro_price" value="{{ cfg.plans.pro.price }}" min="0" />
+
+    <label class="muted">Elite price (KES)</label>
+    <input type="number" name="elite_price" value="{{ cfg.plans.elite.price }}" min="0" />
+
+    <div style="height:10px"></div>
+    <div class="card-title">Features</div>
+
+    <label><input type="checkbox" name="feat_leadgen" {% if cfg.features.leadgen %}checked{% endif %}> LeadGen</label>
+    <label><input type="checkbox" name="feat_booking" {% if cfg.features.booking %}checked{% endif %}> Booking</label>
+    <label><input type="checkbox" name="feat_documents" {% if cfg.features.documents %}checked{% endif %}> Documents</label>
+    <label><input type="checkbox" name="feat_referrals" {% if cfg.features.referrals %}checked{% endif %}> Referrals</label>
+    <label><input type="checkbox" name="feat_payments" {% if cfg.features.payments %}checked{% endif %}> Payments</label>
+
+    <button class="btn primary" type="submit">Save</button>
+  </form>
+</div>
+{% endblock %}

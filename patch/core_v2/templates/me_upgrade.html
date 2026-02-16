@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Upgrade</h1>
+    <p class="muted">Unlock premium automation and higher limits.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/me">Back</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Why upgrade</div>
+  <ul>
+    <li>Higher daily limits for invoices + documents</li>
+    <li>Automation rules (scheduled outreach, reminders)</li>
+    <li>Priority processing of heavy jobs at night</li>
+  </ul>
+
+  <div class="muted">Pricing is shown after you click “View prices”.</div>
+  <div style="height:10px"></div>
+
+  <details class="card">
+    <summary class="btn">View prices</summary>
+    <div style="height:12px"></div>
+    <table class="table">
+      <tr><th>Plan</th><th>Best for</th><th>Price</th></tr>
+      <tr><td>Pro</td><td>Active SMEs</td><td class="mono">KES 1500/mo</td></tr>
+      <tr><td>Elite</td><td>Serious growth</td><td class="mono">KES 5000/mo</td></tr>
+    </table>
+  </details>
+</div>
+{% endblock %}

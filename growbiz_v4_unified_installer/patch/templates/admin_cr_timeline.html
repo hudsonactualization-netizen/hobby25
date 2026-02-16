@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Request #{{ req.id }} • GrowBiz</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head><body>
+<header class="topbar"><div class="container">
+  <div class="title">Change Request #{{ req.id }}</div>
+  <div class="small"><a href="/admin" style="color:inherit">Back</a> • <a href="/admin/audit" style="color:inherit">Audit</a></div>
+</div></header>
+<main class="container">
+  <section class="card">
+    <h2>Summary</h2>
+    <div class="row" style="flex-direction:column;align-items:flex-start">
+      <div><b>Client:</b> {{ req.client_id }} — {{ req.business_name }}</div>
+      <div><b>Status:</b> <span class="badge">{{ req.status }}</span></div>
+      <div><b>Due:</b> {{ req.due_at_utc or "" }}</div>
+      <div><b>Owner:</b> {{ req.assigned_to or "" }}</div>
+      <div><b>Request:</b> {{ req.request_summary }}</div>
+      <div><b>Details:</b> {{ req.details or "" }}</div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Update</h2>
+    <form method="post" action="/admin/cr/update" class="row" style="flex-wrap:wrap">
+      <input type="hidden" name="id" value="{{ req.id }}"/>
+      <select name="status">
+        {% for s in workflow %}
+          <option value="{{ s }}" {% if s==req.status %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+      <input name="assigned_to" placeholder="owner email/name" value="{{ req.assigned_to or '' }}"/>
+      <input name="internal_notes" placeholder="internal notes" value="{{ req.internal_notes or '' }}"/>
+      <button class="btn" type="submit">Save</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Timeline</h2>
+    <div class="tableWrap"><table>
+      <thead><tr><th>ID</th><th>Time</th><th>Actor</th><th>Action</th><th>Details</th></tr></thead>
+      <tbody>
+        {% for e in events %}
+        <tr>
+          <td class="small">#{{ e.id }}</td>
+          <td class="small">{{ e.created_at_utc }}</td>
+          <td class="small">{{ e.actor_email or "client" }}</td>
+          <td class="small"><span class="badge">{{ e.action }}</span></td>
+          <td class="small">{{ e.details or "" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+</main>
+</body></html>

@@ -1,0 +1,53 @@
+{
+  "business_name": "YOUR BUSINESS NAME",
+  "tagline": "A short, confident tagline that sells the benefit.",
+  "primary_cta": {
+    "label": "Chat on WhatsApp",
+    "type": "whatsapp",
+    "value": "+254700000000",
+    "prefill": "Hi! I\u2019d like to inquire about your services."
+  },
+  "contact": {
+    "whatsapp_e164": "+254700000000",
+    "phone": "+254700000000",
+    "email": "hello@yourbusiness.com"
+  },
+  "hours": "Mon\u2013Sat 9:00am\u20138:00pm",
+  "address": "Your address (optional)",
+  "map_link": "",
+  "services": [
+    {
+      "name": "Service 1",
+      "description": "Describe the outcome/benefit, not just the feature."
+    },
+    {
+      "name": "Service 2",
+      "description": "Short, clear, client-focused description."
+    },
+    {
+      "name": "Service 3",
+      "description": "Add 3\u20136 services for best layout."
+    }
+  ],
+  "about": "Write 2\u20136 sentences about your business. Focus on trust, quality, location, and why you are the best choice.",
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "tiktok": ""
+  },
+  "brand": {
+    "accent_color": "#0b5fff",
+    "background": "#0b0f19",
+    "text": "#eaf0ff"
+  },
+  "mode": "client-owned",
+  "policy": {
+    "client_owned_note": "Domain and hosting are owned by the client. GrowBiz Online is added as a collaborator for setup and updates.",
+    "growbiz_managed_note": "Hosting is managed by GrowBiz Online under an active maintenance plan. Non-payment may result in site suspension."
+  },
+  "seo": {
+    "title": "YOUR BUSINESS NAME | City",
+    "description": "A one-line business description for Google and social previews.",
+    "keywords": "business, city, services"
+  }
+}

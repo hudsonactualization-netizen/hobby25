@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Workspace</h1>
+    <p class="muted">Your tenant context is now active.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/me">My GrowBiz</a>
+    <a class="btn" href="/app">Core Dashboard</a>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-title">Workspace ID</div>
+    <div class="big mono">{{ workspace_id }}</div>
+    <div class="muted">This ID will be used to isolate your invoices, leads, bookings, etc in later parts.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">User</div>
+    <div class="muted">Email: <span class="mono">{{ user.email }}</span></div>
+    <div class="muted">Plan: <span class="mono">{{ user.plan|default("free") }}</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Next</div>
+    <ul>
+      <li>Part 43 will enforce plan limits per workspace</li>
+      <li>Part 44 will scope invoices/leads/bookings to this workspace</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

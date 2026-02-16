@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>✅ Submitted</h1>
+    <p class="muted">Your proof is pending review.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/pay">Back to pay</a>
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Proof ID</div>
+  <div class="big mono">{{ proof_id }}</div>
+  <div class="muted">Admin will approve or decline.</div>
+</div>
+{% endblock %}

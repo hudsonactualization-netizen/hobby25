@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Bookings</h1>
+    <p class="muted">Track requests and update status.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn primary" href="/book/new">Public booking link</a>
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Filter</div>
+  <div class="links">
+    <a class="chip" href="/book">All</a>
+    <a class="chip" href="/book?status=pending">Pending</a>
+    <a class="chip" href="/book?status=confirmed">Confirmed</a>
+    <a class="chip" href="/book?status=done">Done</a>
+    <a class="chip" href="/book?status=canceled">Canceled</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Recent</div>
+  {% if rows and rows|length %}
+    <div class="table">
+      <div class="trow thead">
+        <div>ID</div><div>Status</div><div>Service</div><div>When</div><div>Customer</div><div></div>
+      </div>
+      {% for r in rows %}
+      <div class="trow">
+        <div class="mono">{{ r.id }}</div>
+        <div>{{ r.status }}</div>
+        <div>{{ r.service_name }}</div>
+        <div>{{ r.preferred_date }} {{ r.preferred_time }}</div>
+        <div>{{ r.customer_name }}</div>
+        <div><a class="chip" href="/book/{{ r.id }}">Open</a></div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="muted">No bookings yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

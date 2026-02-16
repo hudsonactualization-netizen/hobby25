@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>{{ "Invoice" if row.doc_type=="invoice" else "Quotation" }} • {{ row.id }}</h1>
+    <p class="muted">{{ row.business_name }} • {{ row.created_at_utc }}</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn primary" href="/invoices/{{ row.id }}/pdf">Download PDF</a>
+    <a class="btn" href="/invoices">All invoices</a>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-title">Customer</div>
+    <div>{{ row.customer_name or "—" }}</div>
+    <div class="muted tiny">{{ row.customer_phone or "" }}</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Total</div>
+    <div class="big">{{ settings.currency }} {{ "%.0f"|format(row.total) }}</div>
+    <div class="muted tiny">Watermark: {{ "ON" if row.watermark_enabled else "OFF" }}</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Share</div>
+    <div class="muted tiny">Public link (uses settings.public_base_url if set):</div>
+    <div class="mono">{{ public_link }}</div>
+    {% if wa_link %}
+      <div style="margin-top:10px">
+        <a class="btn primary" href="{{ wa_link }}">Send on WhatsApp</a>
+      </div>
+    {% else %}
+      <div class="muted tiny" style="margin-top:10px">Add WhatsApp number when creating invoice to enable WhatsApp button.</div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Items</div>
+  <div class="table">
+    <div class="trow thead">
+      <div>Item</div><div>Qty</div><div>Price</div><div>Total</div>
+    </div>
+    {% for it in items %}
+    <div class="trow">
+      <div>{{ it.name }}</div>
+      <div>{{ it.qty }}</div>
+      <div>{{ settings.currency }} {{ "%.0f"|format(it.price) }}</div>
+      <div>{{ settings.currency }} {{ "%.0f"|format(it.qty * it.price) }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% if row.notes %}
+    <div class="muted tiny" style="margin-top:10px"><b>Notes:</b> {{ row.notes }}</div>
+  {% endif %}
+</div>
+{% endblock %}

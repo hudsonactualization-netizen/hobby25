@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>GrowBiz Login</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+<header class="topbar"><div class="container">
+  <div class="title">GrowBiz Login</div><div class="small">v4 • Part 14</div>
+</div></header>
+
+<main class="container">
+  <section class="card">
+    <h2>Sign in</h2>
+    {% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+    <form method="post" class="row" style="flex-direction:column;align-items:flex-start">
+      <label>Email</label>
+      <input name="email" type="email" required placeholder="admin@yourdomain.com"/>
+      <label>Password</label>
+      <input name="password" type="password" required placeholder="••••••••"/>
+      <button class="btn" type="submit">Login</button>
+    </form>
+    <p class="small muted">First time? Run <code>python create_admin_user.py email password</code> in Termux.</p>
+  </section>
+</main>
+</body></html>

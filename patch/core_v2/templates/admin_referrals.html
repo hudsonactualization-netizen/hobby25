@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Admin • Referrals</h1>
+    <p class="muted">Audit signups and rewards.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/referrals">User view</a>
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Events</div>
+  {% if rows and rows|length %}
+    <div class="table">
+      <div class="trow thead">
+        <div>Time</div><div>Referrer</div><div>Referred</div><div>Type</div><div>IP/UA</div><div>Detail</div>
+      </div>
+      {% for r in rows %}
+      <div class="trow">
+        <div class="mono">{{ r.created_at_utc }}</div>
+        <div class="mono">{{ r.referrer_code }}</div>
+        <div>{{ r.referred_email }}</div>
+        <div>{{ r.event_type }}</div>
+        <div class="mono">{{ r.ipua_hash }}</div>
+        <div class="muted">{{ r.detail or "" }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="muted">No events yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

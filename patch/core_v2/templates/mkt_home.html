@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:860px;margin:0 auto">
+  <h1 style="font-size:2rem;margin-bottom:8px">GrowBiz Online</h1>
+  <p style="font-size:1.1rem;opacity:0.9;margin-bottom:18px">{{ tagline }}</p>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+    <a href="/features"><button>See Features</button></a>
+    <a href="/signup"><button>Get Started Free</button></a>
+    <a href="/status"><button>Uptime / Status</button></a>
+  </div>
+
+  <div style="padding:14px;border:1px solid #333;border-radius:12px;margin:14px 0">
+    <h3>What you can do today</h3>
+    <ul>
+      <li>Create invoices & quotations (PDF-ready)</li>
+      <li>Booking pages</li>
+      <li>Lead-gen CRM + outreach templates</li>
+      <li>Generate a modern static website + catalog</li>
+      <li>Automate fulfillment + queue heavy tasks</li>
+    </ul>
+  </div>
+
+  <div style="padding:14px;border:1px solid #333;border-radius:12px;margin:14px 0">
+    <h3>Value-first pricing</h3>
+    <p>We keep pricing out of your face until you’ve actually used the tools and felt the value.</p>
+    <a href="/pricing">How pricing works →</a>
+  </div>
+</div>
+{% endblock %}

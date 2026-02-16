@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS free_site_requests (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at_utc TEXT,
+  status TEXT,
+  token TEXT,
+  theme_id TEXT,
+  business_name TEXT,
+  phone TEXT,
+  whatsapp TEXT,
+  address TEXT,
+  location_short TEXT,
+  hours TEXT,
+  tagline TEXT,
+  headline TEXT,
+  subheadline TEXT,
+  catalog_json TEXT,
+  gallery_json TEXT,
+  output_dir TEXT,
+  output_zip TEXT
+);

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Copilot</h1>
+    <p class="muted">Suggested next actions based on your recent activity.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/">Dashboard</a>
+    {% if is_admin %}<a class="btn" href="/admin/copilot">Admin Copilot</a>{% endif %}
+  </div>
+</section>
+
+<div class="grid" style="grid-template-columns: 1fr; gap: 16px;">
+  {% for s in suggestions %}
+  <div class="card">
+    <div class="card-title">{{ s.title }}</div>
+    <p class="muted">Priority: {{ s.priority }} • Type: {{ s.kind }}</p>
+    {% if s.suggested_action.type == "open_url" %}
+      <a class="btn" href="{{ s.suggested_action.url }}">Open</a>
+    {% endif %}
+    <details style="margin-top:10px;">
+      <summary class="muted">Details</summary>
+      <pre class="mono" style="white-space: pre-wrap;">{{ s.meta | tojson(indent=2) }}</pre>
+    </details>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Referrals</h1>
+    <p class="muted">Invite people. Earn renewable credits.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/">Dashboard</a>
+    <a class="btn" href="/admin/referrals">Admin</a>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-title">Your referral code</div>
+    <div class="big mono">{{ user.referral_code }}</div>
+    <div class="muted tiny">Share:</div>
+    <div class="mono">/ref/{{ user.referral_code }}</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Credits</div>
+    <div class="big">{{ wallet.credits }}</div>
+    <div class="muted">Cycle: {{ wallet.cycle }}</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Reward rule</div>
+    <div class="muted">+{{ (settings.referral.reward_credits if settings and settings.referral and settings.referral.reward_credits else 2) }} credits per signup.</div>
+    <div class="muted tiny">Anti-fraud: rate limit + one reward per email.</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Recent events</div>
+  {% if events and events|length %}
+    <div class="table">
+      <div class="trow thead">
+        <div>Time</div><div>Email</div><div>Type</div><div>Detail</div>
+      </div>
+      {% for e in events %}
+      <div class="trow">
+        <div class="mono">{{ e.created_at_utc }}</div>
+        <div>{{ e.referred_email }}</div>
+        <div>{{ e.event_type }}</div>
+        <div class="muted">{{ e.detail or "" }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="muted">No referral events yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

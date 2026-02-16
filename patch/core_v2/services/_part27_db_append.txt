@@ -1,0 +1,61 @@
+
+# ---- Part 27: payments proofs ----
+
+def _ensure_payments_tables(con):
+    con.execute(\"\"\"CREATE TABLE IF NOT EXISTS payment_proofs (
+        id TEXT PRIMARY KEY,
+        created_at_utc TEXT NOT NULL,
+        updated_at_utc TEXT NOT NULL,
+        email TEXT NOT NULL,
+        amount TEXT,
+        method TEXT,
+        tx_code TEXT NOT NULL,
+        related TEXT,
+        note TEXT,
+        status TEXT NOT NULL
+    )\"\"\")
+    con.commit()
+
+def add_payment_proof(p: dict) -> str:
+    ensure_schema()
+    con = connect()
+    try:
+        _ensure_payments_tables(con)
+        pid = "pp_" + _sha((p.get("email","") + "|" + p.get("tx_code","") + "|" + _now_utc()))
+        now = _now_utc()
+        con.execute(\"\"\"INSERT INTO payment_proofs
+            (id, created_at_utc, updated_at_utc, email, amount, method, tx_code, related, note, status)
+            VALUES (?,?,?,?,?,?,?,?,?,?)\"\"\", (
+            pid, now, now,
+            p.get("email",""),
+            p.get("amount",""),
+            p.get("method",""),
+            p.get("tx_code",""),
+            p.get("related",""),
+            p.get("note",""),
+            p.get("status","pending")
+        ))
+        con.commit()
+        return pid
+    finally:
+        con.close()
+
+def list_payment_proofs(limit: int=200):
+    ensure_schema()
+    con = connect()
+    try:
+        _ensure_payments_tables(con)
+        rows = con.execute("SELECT * FROM payment_proofs ORDER BY created_at_utc DESC LIMIT ?", (int(limit),)).fetchall()
+        return [dict(r) for r in rows]
+    finally:
+        con.close()
+
+def set_payment_status(proof_id: str, status: str):
+    ensure_schema()
+    con = connect()
+    try:
+        _ensure_payments_tables(con)
+        con.execute("UPDATE payment_proofs SET status=?, updated_at_utc=? WHERE id=?", (status, _now_utc(), proof_id))
+        con.commit()
+    finally:
+        con.close()

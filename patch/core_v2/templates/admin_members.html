@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Admin • Members</h1>
+    <p class="muted">Plans + credits. (Part 29 will add real login.)</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/admin/members/grant?token={{ token }}">Grant plan</a>
+    <a class="btn" href="/admin/payments?token={{ token }}">Payments</a>
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Memberships</div>
+  {% if rows and rows|length %}
+    <div class="table">
+      <div class="trow thead"><div>Email</div><div>Plan</div><div>Credits</div><div>Status</div><div>Updated</div><div>Credits action</div></div>
+      {% for r in rows %}
+      <div class="trow">
+        <div>{{ r.email }}</div>
+        <div><span class="chip">{{ r.plan }}</span></div>
+        <div class="mono">{{ r.credits }}</div>
+        <div class="muted">{{ r.status }}</div>
+        <div class="mono tiny">{{ r.updated_at_utc }}</div>
+        <div>
+          <form method="post" action="/admin/members/{{ r.email }}/credits?token={{ token }}" style="display:flex; gap:8px; align-items:center">
+            <input name="delta" class="mono" placeholder="+10 or -1" style="width:120px"/>
+            <button class="btn" type="submit">Apply</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="muted">No memberships yet. Free users are implicit until they upgrade.</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>GrowBiz Client Portal v3 (Lite)</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="title">GrowBiz Client Portal <span class="badge">v3 Lite</span></div>
+      <div class="small">Admin home (local)</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Client links (sample)</h2>
+      <p class="muted">Each client gets a secret link token. Share only with that client.</p>
+      <div class="list">
+        {% for c in cfg.clients %}
+          <div class="item">
+            <div>
+              <div class="b">{{ c.business_name }}</div>
+              <div class="small muted">Client ID: {{ c.client_id }}</div>
+            </div>
+            <a class="btn ghost" href="/c/{{ c.token }}">Open portal</a>
+          </div>
+        {% endfor %}
+      </div>
+      <p class="muted small">To add more clients, run: <code>python generate_client_link.py --client_id CL-0002 --business_name "..."</code></p>
+    </section>
+
+    <section class="card">
+      <h2>Admin</h2>
+      <div class="row">
+        <a class="btn" href="/admin">View change requests</a>
+        <a class="btn ghost" href="/admin/export_csv">Export CSV</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

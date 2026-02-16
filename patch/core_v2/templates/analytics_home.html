@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Analytics</h1>
+    <p class="muted">System intelligence (KPIs + event stream).</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span> • Role: <span class="mono">{{ role }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/analytics/events">Events</a>
+    <a class="btn" href="/analytics/kpis">KPIs</a>
+    <a class="btn" href="/app">Dashboard</a>
+  </div>
+</section>
+
+<div class="grid-3">
+  <div class="card">
+    <div class="card-title">Activity score</div>
+    <div class="big">{{ kpis.activity_score }}</div>
+    <div class="muted tiny">Simple weighted score (explainable).</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Events (7 days)</div>
+    <div class="big">{{ kpis.events_last_7d }}</div>
+    <div class="muted tiny">Recent system activity.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Documents</div>
+    <div class="big">{{ kpis.documents_total }}</div>
+    <div class="muted tiny">Docs generated in this scope.</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">Operational totals</div>
+    <ul class="list">
+      <li><b>Invoices</b>: {'{'} kpis.invoices_total {'}'}</li>
+      <li><b>Leads</b>: {'{'} kpis.leads_total {'}'}</li>
+      <li><b>Bookings</b>: {'{'} kpis.bookings_total {'}'}</li>
+      <li><b>Total events</b>: {'{'} kpis.events_total {'}'}</li>
+      {% if role == "admin" %}<li><b>Users</b>: {'{'} kpis.users_total {'}'}</li>{% endif %}
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">Next steps</div>
+    <div class="muted">
+      To make analytics richer, wire event logging into modules (invoices, leads, docs, referrals, payments).<br/>
+      This Part 34 ships the engine + UI so you don’t manual track growth.
+    </div>
+  </div>
+</div>
+{% endblock %}

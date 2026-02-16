@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>New Job</h1>
+    <p class="muted">Queue a background task for the worker.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/admin/jobs{% if token %}?token={{ token }}{% endif %}">Back</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Create</div>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <form method="post" class="form">
+    <div class="row">
+      <label>Job type</label>
+      <select name="job_type">
+        <option value="backup_db">backup_db</option>
+        <option value="publish_site">publish_site</option>
+        <option value="generate_asset">generate_asset</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>Priority</label>
+      <input name="priority" value="100" class="mono"/>
+    </div>
+    <div class="row">
+      <label>Payload (JSON)</label>
+      <textarea name="payload_json" class="mono" rows="6">{}</textarea>
+    </div>
+    <div class="row">
+      <button class="btn primary" type="submit">Queue job</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

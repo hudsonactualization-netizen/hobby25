@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Admin Login</title><link rel="stylesheet" href="/static/style.css"/></head>
+<body><header class="topbar"><div class="container"><div class="title">GrowBiz Admin Login</div><div class="small">Stitched Demo</div></div></header>
+<main class="container"><section class="card"><h2>Enter admin password</h2>
+{% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+<form method="post" class="row"><input type="password" name="password" placeholder="Admin password" required/>
+<button class="btn" type="submit">Login</button></form>
+<p class="small muted">On cloud you MUST set <code>ADMIN_PASSWORD</code> and <code>FLASK_SECRET_KEY</code>.</p>
+</section></main></body></html>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Create your account</h1>
+    <p class="muted">Sign up to access GrowBiz tools and services.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/login">Login</a>
+  </div>
+</section>
+
+<div class="card" style="max-width:520px;">
+  <div class="card-title">Signup</div>
+  {% if error %}<p style="color:#ffb4b4;">{{ error }}</p>{% endif %}
+  <form method="POST" action="/signup" style="margin-top:10px;">
+    <label class="muted">Email</label>
+    <input name="email" type="email" required placeholder="you@example.com"
+      style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+    <div style="height:10px;"></div>
+    <label class="muted">Password</label>
+    <input name="password" type="password" required minlength="8" placeholder="Min 8 characters"
+      style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+    <div style="margin-top:12px;">
+      <button class="btn" type="submit">Create account</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

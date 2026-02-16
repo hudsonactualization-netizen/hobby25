@@ -1,0 +1,11 @@
+# Example named tunnel config
+# Save as: ~/.cloudflared/config.yml (Linux) or $HOME/.cloudflared/config.yml (Termux)
+# Requires: cloudflared tunnel login; cloudflared tunnel create growbiz
+
+tunnel: <TUNNEL_UUID_HERE>
+credentials-file: /home/growbiz/.cloudflared/<TUNNEL_UUID_HERE>.json
+
+ingress:
+  - hostname: growbiz.yourdomain.com
+    service: http://127.0.0.1:8000
+  - service: http_status:404

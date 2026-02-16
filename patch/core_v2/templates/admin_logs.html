@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Logs (Admin)</h1>
+    <p class="muted">Tail of server log file.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/status">Status</a>
+    <a class="btn" href="/healthz">Health</a>
+    <a class="btn" href="/app">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Tail (last {{ n }} lines)</div>
+  <div class="muted tiny">File: <span class="mono">{{ log_path }}</span></div>
+  <pre style="white-space: pre-wrap; font-size: 12px; line-height: 1.25; margin-top: 12px; padding: 12px; border-radius: 14px; background: rgba(0,0,0,.04); overflow:auto; max-height: 65vh;">{% for l in lines %}{{ l }}
+{% endfor %}</pre>
+</div>
+{% endblock %}

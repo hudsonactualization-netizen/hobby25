@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Jobs Queue</h2>
+
+<form method="get" style="margin-bottom:10px">
+  <label>Status</label>
+  <select name="status">
+    <option value="" {% if not status %}selected{% endif %}>All</option>
+    {% for s in ["queued","running","done","dead","canceled"] %}
+      <option value="{{s}}" {% if status==s %}selected{% endif %}>{{s}}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filter</button>
+</form>
+
+<form method="post" action="/admin/jobs/enqueue_demo" style="margin-bottom:10px">
+  <label>Enqueue demo job</label>
+  <select name="kind">
+    <option value="export_pack">export_pack</option>
+    <option value="publish_site">publish_site</option>
+    <option value="generate_invoice_pdf">generate_invoice_pdf</option>
+  </select>
+  <button type="submit">Enqueue</button>
+</form>
+
+<form method="post" action="/admin/jobs/run_once" style="margin-bottom:16px">
+  <button type="submit">Run Worker Once (dev)</button>
+</form>
+
+<table style="width:100%; border-collapse:collapse">
+<tr>
+  <th>ID</th><th>Kind</th><th>Status</th><th>Attempts</th><th>Next Run (UTC)</th><th>Created By</th><th>Actions</th>
+</tr>
+{% for j in jobs %}
+<tr>
+  <td>{{ j.id }}</td>
+  <td><code>{{ j.kind }}</code></td>
+  <td>{{ j.status }}</td>
+  <td>{{ j.attempts }}/{{ j.max_attempts }}</td>
+  <td>{{ j.next_run_utc }}</td>
+  <td>{{ j.created_by }}</td>
+  <td>
+    <form method="post" action="/admin/jobs/{{j.id}}/retry" style="display:inline">
+      <button type="submit">Retry</button>
+    </form>
+    <form method="post" action="/admin/jobs/{{j.id}}/cancel" style="display:inline">
+      <button type="submit">Cancel</button>
+    </form>
+  </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

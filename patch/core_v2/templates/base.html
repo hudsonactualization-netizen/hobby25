@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ settings.app_name if settings else "GrowBiz" }}</title>
+  <link rel="stylesheet" href="/static/v2.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">{{ settings.app_name if settings else "GrowBiz" }}</div>
+      <nav class="nav">
+        <a href="/">Dashboard</a>
+        <a href="/invoices">Invoices</a>
+        <a href="/book">Bookings</a>
+        <a href="/leads">Leads</a>
+        <a href="/referrals">Referrals</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="wrap footer">
+    <span class="muted">GrowBiz core_v2</span>
+  </footer>
+</body>
+</html>

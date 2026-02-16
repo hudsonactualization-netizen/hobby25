@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>My Dashboard</h1>
+    <p class="muted">GrowBiz helps businesses operate smarter and grow digitally without technical headaches.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/upgrade">Upgrade</a>
+    <a class="btn" href="/invoices">Invoices</a>
+    <a class="btn" href="/book">Bookings</a>
+    <a class="btn" href="/leads">Leads</a>
+  </div>
+</section>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">Account</div>
+    <div class="muted">Email: <span class="mono">{{ user.email }}</span></div>
+    <div class="muted">Plan: <span class="chip">{{ plan }}</span></div>
+    <div style="margin-top:12px">
+      <div class="big">{{ credits }}</div>
+      <div class="muted">credits</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Referrals</div>
+    <div class="muted">Code: <span class="mono">{{ ref.ref_code or "—" }}</span></div>
+    <div class="muted">Signups: <span class="mono">{{ ref.signups or 0 }}</span></div>
+    <div class="muted">Credits earned: <span class="mono">{{ ref.credits_earned or 0 }}</span></div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">Recent invoices</div>
+    {% if recent_invoices and recent_invoices|length %}
+      <ul class="list">
+        {% for i in recent_invoices %}
+          <li><a href="/invoices/{{ i.invoice_id }}">{{ i.title or i.invoice_id }}</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="muted">No invoices yet.</div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-title">Recent leads</div>
+    {% if recent_leads and recent_leads|length %}
+      <ul class="list">
+        {% for l in recent_leads %}
+          <li><a href="/leads/{{ l.lead_id }}">{{ l.business_name or l.lead_id }}</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="muted">No leads yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

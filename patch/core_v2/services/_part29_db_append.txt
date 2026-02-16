@@ -1,0 +1,72 @@
+
+# ---- Part 29: users / auth ----
+
+def _ensure_users_tables(con):
+    con.execute(\"\"\"CREATE TABLE IF NOT EXISTS users (
+        email TEXT PRIMARY KEY,
+        created_at_utc TEXT NOT NULL,
+        updated_at_utc TEXT NOT NULL,
+        password_hash TEXT NOT NULL,
+        role TEXT NOT NULL DEFAULT 'user',
+        status TEXT NOT NULL DEFAULT 'active'
+    )\"\"\")
+    con.commit()
+
+def upsert_user(email: str, password_hash: str, role: str="user", status: str="active") -> str:
+    ensure_schema()
+    con = connect()
+    try:
+        _ensure_users_tables(con)
+        now = _now_utc()
+        r = con.execute("SELECT email FROM users WHERE email=?", (email,)).fetchone()
+        if r:
+            con.execute("UPDATE users SET password_hash=?, role=?, status=?, updated_at_utc=? WHERE email=?",
+                        (password_hash, role, status, now, email))
+        else:
+            con.execute("INSERT INTO users (email, created_at_utc, updated_at_utc, password_hash, role, status) VALUES (?,?,?,?,?,?)",
+                        (email, now, now, password_hash, role, status))
+        con.commit()
+        return email
+    finally:
+        con.close()
+
+def get_user(email: str):
+    ensure_schema()
+    con = connect()
+    try:
+        _ensure_users_tables(con)
+        r = con.execute("SELECT * FROM users WHERE email=?", (email,)).fetchone()
+        return dict(r) if r else None
+    finally:
+        con.close()
+
+def list_users(limit: int=200):
+    ensure_schema()
+    con = connect()
+    try:
+        _ensure_users_tables(con)
+        rows = con.execute("SELECT * FROM users ORDER BY updated_at_utc DESC LIMIT ?", (int(limit),)).fetchall()
+        return [dict(r) for r in rows]
+    finally:
+        con.close()
+
+def set_user_role_status(email: str, role: str="user", status: str="active"):
+    ensure_schema()
+    con = connect()
+    try:
+        _ensure_users_tables(con)
+        con.execute("UPDATE users SET role=?, status=?, updated_at_utc=? WHERE email=?",
+                    (role, status, _now_utc(), email))
+        con.commit()
+    finally:
+        con.close()
+
+def count_admins() -> int:
+    ensure_schema()
+    con = connect()
+    try:
+        _ensure_users_tables(con)
+        r = con.execute("SELECT COUNT(*) AS c FROM users WHERE role='admin' AND status='active'").fetchone()
+        return int(r["c"]) if r else 0
+    finally:
+        con.close()

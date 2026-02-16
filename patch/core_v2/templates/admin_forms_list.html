@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Site Forms Inbox</h1>
+    <p class="muted">Messages submitted from published client websites (static forms → GrowBiz).</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div style="overflow:auto;">
+    <table style="width:100%; border-collapse:collapse;">
+      <thead>
+        <tr class="muted">
+          <th style="text-align:left; padding:8px;">ID</th>
+          <th style="text-align:left; padding:8px;">Time</th>
+          <th style="text-align:left; padding:8px;">Site</th>
+          <th style="text-align:left; padding:8px;">Type</th>
+          <th style="text-align:left; padding:8px;">Name</th>
+          <th style="text-align:left; padding:8px;">Phone</th>
+          <th style="text-align:left; padding:8px;">Email</th>
+          <th style="text-align:left; padding:8px;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for it in items %}
+          <tr>
+            <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">
+              <a href="/admin/forms/{{ it.id }}"><code>{{ it.id }}</code></a>
+            </td>
+            <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ it.created_at_utc }}</td>
+            <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);"><code>{{ it.site_slug }}</code></td>
+            <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ it.form_type }}</td>
+            <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ it.name }}</td>
+            <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ it.phone }}</td>
+            <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ it.email }}</td>
+            <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);"><b>{{ it.status }}</b></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

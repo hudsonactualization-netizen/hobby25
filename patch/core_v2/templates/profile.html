@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>My Profile</h1>
+    <p class="muted">Account details</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/">Dashboard</a>
+    <a class="btn" href="/logout">Logout</a>
+  </div>
+</section>
+
+<div class="card" style="max-width:640px;">
+  <div class="card-title">User</div>
+  <p><b>Email:</b> {{ user.email }}</p>
+  <p><b>Role:</b> {{ user.role }}</p>
+  {% if user.created_at_utc %}<p class="muted">Created: {{ user.created_at_utc }}</p>{% endif %}
+  {% if user.last_login_utc %}<p class="muted">Last login: {{ user.last_login_utc }}</p>{% endif %}
+</div>
+{% endblock %}

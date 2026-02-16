@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>My GrowBiz</h1>
+    <p class="muted">Your daily business dashboard — progress, activity, and next actions.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/app">Core Dashboard</a>
+    <a class="btn primary" href="/me/upgrade">Upgrade</a>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-title">Your plan</div>
+    <div class="big">{{ user.plan|default("free") }}</div>
+    <div class="muted">Email: <span class="mono">{{ user.email }}</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">What you did with GrowBiz</div>
+    <table class="table">
+      <tr><td>Invoices</td><td class="mono">{{ stats.invoices }}</td></tr>
+      <tr><td>Leads</td><td class="mono">{{ stats.leads }}</td></tr>
+      <tr><td>Bookings</td><td class="mono">{{ stats.bookings }}</td></tr>
+      <tr><td>Referrals</td><td class="mono">{{ stats.referrals }}</td></tr>
+      <tr><td>Payments</td><td class="mono">{{ stats.payments }}</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Next recommended action</div>
+    <ul>
+      <li>Create an invoice for your next customer</li>
+      <li>Add 10 leads and mark 3 as contacted</li>
+      <li>Share your referral link to earn credits</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

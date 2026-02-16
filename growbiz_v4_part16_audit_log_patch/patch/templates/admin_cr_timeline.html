@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Request #{{ req["id"] }} • GrowBiz</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+<header class="topbar"><div class="container">
+  <div class="title">Request #{{ req["id"] }}</div>
+  <div class="small"><a href="/admin" style="color:inherit">Back</a> • <a href="/admin/audit" style="color:inherit">Audit</a></div>
+</div></header>
+
+<main class="container">
+  <section class="card">
+    <h2>Summary</h2>
+    <div class="row" style="flex-direction:column;align-items:flex-start">
+      <div><b>Client:</b> {{ req["client_id"] }} — {{ req["business_name"] }}</div>
+      <div><b>Submitted:</b> {{ req["submitted_at_utc"] }}</div>
+      <div><b>Status:</b> <span class="badge">{{ req["status"] }}</span></div>
+      <div><b>Due:</b> {{ req["due_at_utc"] or "" }} {% if req["is_overdue"] %}<span class="badge" style="background:#ff97a9;color:#111">OVERDUE</span>{% endif %}</div>
+      <div><b>Owner:</b> {{ req["assigned_to"] or "" }}</div>
+      <div><b>Urgency:</b> {{ req["urgency"] or "" }}</div>
+      <div style="margin-top:8px"><b>Request:</b> {{ req["request_summary"] }}</div>
+      {% if req["details"] %}<div class="small muted" style="margin-top:6px">Details: {{ req["details"] }}</div>{% endif %}
+      {% if req["asset_links"] %}<div class="small muted" style="margin-top:6px">Assets: {{ req["asset_links"] }}</div>{% endif %}
+      {% if req["internal_notes"] %}<div class="small muted" style="margin-top:6px">Internal notes: {{ req["internal_notes"] }}</div>{% endif %}
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Timeline</h2>
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>Details</th></tr></thead>
+        <tbody>
+          {% for e in events %}
+          <tr>
+            <td class="small">{{ e["created_at_utc"] }}</td>
+            <td class="small">{{ e["actor_email"] or "client" }}</td>
+            <td class="small"><span class="badge">{{ e["action"] }}</span></td>
+            <td class="small">{{ e["details"] or "" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body></html>

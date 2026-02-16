@@ -1,0 +1,6 @@
+# Optional: daily backup using crond (termux-services already includes crond service)
+# 1) sv up crond
+# 2) Create a cron entry:
+#    crontab -e
+#    Add (runs 03:05 UTC daily):
+#    5 3 * * * /data/data/com.termux/files/home/growbiz_v3_stitched_demo/app/core_v2/termux_service/backup_now.sh >/data/data/com.termux/files/home/backup.log 2>&1

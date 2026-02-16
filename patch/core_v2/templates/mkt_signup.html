@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:720px;margin:0 auto">
+  <h2>Get Started</h2>
+  {% if err %}<div style="padding:10px;border:1px solid #a33;border-radius:10px;margin:10px 0">{{ err }}</div>{% endif %}
+  <form method="post" action="/signup">
+    <input type="hidden" name="ref" value="{{ ref }}">
+    <div style="margin-bottom:10px">
+      <label>Email</label><br>
+      <input name="email" placeholder="you@example.com" style="width:100%" required>
+    </div>
+    <div style="margin-bottom:10px">
+      <label>Name (optional)</label><br>
+      <input name="name" style="width:100%">
+    </div>
+    <div style="margin-bottom:10px">
+      <label>Business type (optional)</label><br>
+      <input name="business_type" placeholder="Salon, shop, coach, agency..." style="width:100%">
+    </div>
+    <div style="margin-bottom:10px">
+      <label>Notes (optional)</label><br>
+      <textarea name="notes" style="width:100%" rows="3"></textarea>
+    </div>
+    <button type="submit">Create my access</button>
+  </form>
+  {% if ref %}
+  <p style="opacity:0.85;margin-top:10px">Referral code detected: <code>{{ ref }}</code></p>
+  {% endif %}
+</div>
+{% endblock %}

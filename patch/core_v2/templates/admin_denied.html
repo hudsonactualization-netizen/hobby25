@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Admin access required</h1>
+    <p class="muted">Add ?token=YOURTOKEN to the URL.</p>
+  </div>
+  <div class="hero-actions"><a class="btn" href="/">Dashboard</a></div>
+</section>
+<div class="card">
+  <div class="card-title">Tip</div>
+  <div class="muted">Default token: <span class="mono">ADMIN12345</span> (you can change it in Admin → Pricing).</div>
+</div>
+{% endblock %}

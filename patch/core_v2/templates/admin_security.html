@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Security</h1>
+    <p class="muted">Rate limits, blocks, and security events.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/status">Status</a>
+    <a class="btn" href="/healthz">Health</a>
+    <a class="btn" href="/app">Dashboard</a>
+  </div>
+</section>
+
+<div class="grid" style="grid-template-columns: 1fr; gap: 16px;">
+  <div class="card">
+    <div class="card-title">Blocked IPs</div>
+    {% if blocks|length == 0 %}
+      <p class="muted">No active blocks.</p>
+    {% else %}
+      <table class="table">
+        <thead><tr><th>IP</th><th>Blocked until</th><th>Reason</th><th></th></tr></thead>
+        <tbody>
+          {% for b in blocks %}
+          <tr>
+            <td class="mono">{{ b.ip }}</td>
+            <td class="mono">{{ b.blocked_until_utc }}</td>
+            <td>{{ b.reason }}</td>
+            <td>
+              <form method="POST" action="/admin/security/unblock" style="margin:0;">
+                <input type="hidden" name="ip" value="{{ b.ip }}">
+                <button class="btn" type="submit">Unblock</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-title">Recent security events</div>
+    <table class="table">
+      <thead><tr><th>Time</th><th>Kind</th><th>IP</th><th>Actor</th><th>Path</th><th>Detail</th></tr></thead>
+      <tbody>
+        {% for e in events %}
+        <tr>
+          <td class="mono">{{ e.created_at_utc }}</td>
+          <td>{{ e.kind }}</td>
+          <td class="mono">{{ e.ip }}</td>
+          <td class="mono">{{ e.actor }}</td>
+          <td class="mono">{{ e.path }}</td>
+          <td class="mono">{{ e.detail }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Admin Billing</h1>
+    <p class="muted">View upgrade requests and set user subscriptions.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/admin/plans">Plans</a>
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Upgrade requests</div>
+  <div style="overflow:auto;">
+    <table style="width:100%; border-collapse:collapse;">
+      <thead>
+        <tr class="muted">
+          <th style="text-align:left; padding:8px;">ID</th>
+          <th style="text-align:left; padding:8px;">Time</th>
+          <th style="text-align:left; padding:8px;">Email</th>
+          <th style="text-align:left; padding:8px;">From</th>
+          <th style="text-align:left; padding:8px;">To</th>
+          <th style="text-align:left; padding:8px;">Status</th>
+          <th style="text-align:left; padding:8px;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in reqs %}
+        <tr>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ r.id }}</td>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ r.created_at_utc }}</td>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ r.email }}</td>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ r.from_plan }}</td>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);"><b>{{ r.to_plan }}</b></td>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ r.status }}</td>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">
+            <form method="POST" action="/admin/billing/set" style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="hidden" name="email" value="{{ r.email }}"/>
+              <input type="hidden" name="req_id" value="{{ r.id }}"/>
+              <select name="plan_id" style="padding:8px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+                {% for p in plans %}
+                <option value="{{ p.plan_id }}" {{ 'selected' if p.plan_id==r.to_plan else '' }}>{{ p.plan_id }}</option>
+                {% endfor %}
+              </select>
+              <select name="state" style="padding:8px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+                <option value="trial">trial</option>
+                <option value="active" selected>active</option>
+                <option value="grace">grace</option>
+                <option value="suspended">suspended</option>
+              </select>
+              <button class="btn" type="submit">Apply</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

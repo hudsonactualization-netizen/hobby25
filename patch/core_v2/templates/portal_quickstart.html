@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Quickstart</h2>
+<ol>
+{% for s in steps %}
+  <li><a href="{{ s.link }}">{{ s.title }}</a></li>
+{% endfor %}
+</ol>
+<a href="/portal">Back to portal</a>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>GrowBiz Portal</h1>
+<p>Your daily business tools, in one place.</p>
+
+<p>
+  <a href="/portal/quickstart">Quickstart</a> ·
+  <a href="/portal/tools">Tools</a>
+</p>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:16px">
+  {% for t in tiles %}
+  <div style="border:1px solid #ddd; border-radius:12px; padding:14px">
+    <h3 style="margin:0 0 6px 0">{{ t.name }}</h3>
+    <p style="margin:0 0 10px 0; opacity:.85">{{ t.desc }}</p>
+    <a href="{{ t.href }}">Open</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Events</h1>
+    <p class="muted">Recent activity stream (most recent first).</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/analytics">Back</a>
+    <a class="btn" href="/analytics/kpis">KPIs</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Event stream</div>
+  {% if events and events|length %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Time</th><th>Type</th><th>Actor</th><th>Object</th><th>Meta</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for e in events %}
+        <tr>
+          <td class="mono">{{ e.created_at_utc }}</td>
+          <td class="mono">{{ e.event_type }}</td>
+          <td class="mono">{{ e.actor_email or "-" }}</td>
+          <td class="mono">{{ (e.object_type or "-") ~ ":" ~ (e.object_id or "-") }}</td>
+          <td class="mono" style="max-width:320px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ e.meta_json }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="muted">No events yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

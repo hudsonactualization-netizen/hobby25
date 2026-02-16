@@ -1,0 +1,14 @@
+[Unit]
+Description=Cloudflared Tunnel (GrowBiz named tunnel)
+After=network.target
+
+[Service]
+Type=simple
+User=growbiz
+Group=growbiz
+ExecStart=/usr/local/bin/cloudflared tunnel run growbiz
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

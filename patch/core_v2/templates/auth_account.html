@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Account</h1>
+    <p class="muted">Signed in as <span class="mono">{{ user.email }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/logout">Logout</a>
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Profile</div>
+  <div class="table">
+    <div class="trow"><div>Email</div><div class="mono">{{ user.email }}</div></div>
+    <div class="trow"><div>Role</div><div><span class="chip">{{ user.role }}</span></div></div>
+    <div class="trow"><div>Status</div><div class="muted">{{ user.status }}</div></div>
+    <div class="trow"><div>Updated</div><div class="mono tiny">{{ user.updated_at_utc }}</div></div>
+  </div>
+</div>
+{% endblock %}

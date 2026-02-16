@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{{ client.business_name }} — Change Request</title><link rel="stylesheet" href="/static/style.css"/></head>
+<body><header class="topbar"><div class="container"><div class="title">{{ client.business_name }}</div><div class="small">Change request</div></div></header>
+<main class="container"><section class="card"><h2>Submit a change request</h2>
+{% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+{% if success %}<div class="alert ok">Sent ✅</div>{% endif %}
+<form method="post" class="row" style="flex-direction:column;align-items:flex-start">
+<label>Request <span class="req">*</span></label><textarea name="request_summary" required placeholder="Update prices + add services"></textarea>
+<label>Details (optional)</label><textarea name="details"></textarea>
+<label>Asset links (optional)</label><input name="asset_links" placeholder="Drive link"/>
+<label>Urgency</label><select name="urgency"><option value="normal">Normal</option><option value="high">High</option></select>
+<button class="btn" type="submit">Submit</button></form>
+</section></main></body></html>

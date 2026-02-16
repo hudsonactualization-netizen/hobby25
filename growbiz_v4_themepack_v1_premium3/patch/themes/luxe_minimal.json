@@ -1,0 +1,22 @@
+{
+  "id": "luxe_minimal",
+  "meta_theme_color": "#0b0f14",
+  "colors": {
+    "bg": "#0b0f14",
+    "bg_alpha": "rgba(11,15,20,0.70)",
+    "text": "#eef2ff",
+    "muted": "#a5b4fc",
+    "primary": "#7c3aed",
+    "ring": "#c4b5fd",
+    "border": "rgba(165,180,252,0.25)",
+    "surface": "rgba(255,255,255,0.06)",
+    "surface2": "rgba(255,255,255,0.10)",
+    "gradient_from": "#2e1065",
+    "gradient_to": "#0ea5e9"
+  },
+  "fonts": {
+    "google_font_url": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap",
+    "sans_family_css": "'Manrope', ui-sans-serif, system-ui",
+    "sans_family_js": "['Manrope','ui-sans-serif','system-ui']"
+  }
+}

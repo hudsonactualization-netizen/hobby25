@@ -1,0 +1,11 @@
+{
+  "registry_path": "/mnt/data/growbiz_v3_stitched_demo/growbiz_v3_stitched_demo/app/data/GrowBiz_v3_Registry.xlsx",
+  "clients": [
+    {
+      "client_id": "CL-0001",
+      "business_name": "Amigos Kinyozi & Nailbar",
+      "contact_whatsapp": "+254700000000",
+      "token": "8kb2kDRzVUVkq0bR"
+    }
+  ]
+}

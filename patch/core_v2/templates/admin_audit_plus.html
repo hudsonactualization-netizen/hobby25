@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Audit+ (Enterprise)</h2>
+<table style="width:100%; border-collapse:collapse">
+<tr><th style="text-align:left">Time (UTC)</th><th>Actor</th><th>Action</th><th>Target</th><th>Meta</th></tr>
+{% for e in events %}
+<tr>
+  <td>{{ e.ts_utc }}</td>
+  <td>{{ e.actor }}</td>
+  <td>{{ e.action }}</td>
+  <td>{{ e.target }}</td>
+  <td><pre style="white-space:pre-wrap">{{ e.meta | tojson }}</pre></td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

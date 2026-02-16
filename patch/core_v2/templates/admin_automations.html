@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Automation Admin</h1>
+    <p class="muted">Queued heavy tasks show here (if queue installed).</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/automations/new">Run</a>
+    <a class="btn" href="/">Home</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Recent jobs</div>
+  {% if jobs and jobs|length %}
+    <table class="table">
+      <thead><tr><th>ID</th><th>Kind</th><th>Status</th><th>Created</th><th>By</th></tr></thead>
+      <tbody>
+      {% for j in jobs %}
+        <tr>
+          <td class="mono">{{ j.id }}</td>
+          <td class="mono">{{ j.kind }}</td>
+          <td>{{ j.status }}</td>
+          <td class="mono">{{ j.created_at_utc }}</td>
+          <td class="mono">{{ j.created_by }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="muted">No jobs found (or queue not installed).</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{ client.business_name }} — Payment</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <div class="title">{{ client.business_name }}</div>
+    <div class="small">Submit payment confirmation</div>
+  </div>
+</header>
+<main class="container">
+  <section class="card">
+    <h2>Payment submission</h2>
+    <p class="muted">Enter your invoice number and payment details.</p>
+    {% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+    {% if success %}<div class="alert ok">{{ message }}</div>{% endif %}
+    <form method="post" class="form">
+      <label>Invoice No. <span class="req">*</span></label>
+      <input name="invoice_id" placeholder="INV-0001" required />
+      <label>Amount (KES) <span class="req">*</span></label>
+      <input name="amount_kes" placeholder="5000" required />
+      <label>Type</label>
+      <select name="payment_type"><option value="deposit">Deposit</option><option value="balance">Balance</option><option value="maintenance">Maintenance</option><option value="other">Other</option></select>
+      <label>Method</label>
+      <select name="method"><option value="mpesa">M-Pesa</option><option value="bank">Bank</option><option value="cash">Cash</option><option value="other">Other</option></select>
+      <label>M-Pesa / Bank Reference (optional)</label>
+      <input name="reference" placeholder="QAB12XYZ..." />
+      <label>Notes (optional)</label>
+      <input name="notes" placeholder="Any extra info" />
+      <button class="btn" type="submit">Submit</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="{{ theme.meta_theme_color }}">
+<title>{{ meta.title }}</title>
+<meta name="description" content="{{ meta.description }}">
+<meta property="og:title" content="{{ meta.og_title }}">
+<meta property="og:description" content="{{ meta.og_description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ meta.og_url }}">
+<meta property="og:image" content="{{ meta.og_image }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{{ theme.fonts.google_font_url }}" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { sans: {{ theme.fonts.sans_family_js }} } } } }
+</script>
+<style>
+  html { scroll-behavior:smooth; }
+  body { font-family: {{ theme.fonts.sans_family_css }}; }
+  .clamp-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .clamp-3 { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+</style>

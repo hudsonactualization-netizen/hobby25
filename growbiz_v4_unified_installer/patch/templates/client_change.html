@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Change Request • {{ client.business_name }}</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head><body>
+<header class="topbar"><div class="container">
+  <div class="title">{{ client.business_name }} — Change Request</div>
+  <div class="small">Client portal</div>
+</div></header>
+<main class="container">
+  <section class="card">
+    <h2>Submit a change</h2>
+    {% if success %}<div class="alert ok">Submitted ✅</div>{% endif %}
+    {% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+    <form method="post" class="row" style="flex-direction:column;gap:10px;align-items:stretch">
+      <input name="request_summary" placeholder="Short summary" required />
+      <textarea name="details" placeholder="Details (optional)" rows="5"></textarea>
+      <input name="asset_links" placeholder="Asset links (optional)"/>
+      <select name="urgency"><option value="normal">normal</option><option value="urgent">urgent</option></select>
+      <button class="btn" type="submit">Submit</button>
+    </form>
+  </section>
+</main>
+</body></html>

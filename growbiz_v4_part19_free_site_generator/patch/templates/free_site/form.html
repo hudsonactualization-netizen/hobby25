@@ -1,0 +1,50 @@
+<!doctype html><html><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Website — Details</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div class="max-w-xl mx-auto p-4">
+    <a class="text-sm underline" href="/free/site/start">← Back</a>
+    <h1 class="mt-3 text-2xl font-bold">Business details</h1>
+    <p class="mt-1 text-slate-600 text-sm">Theme: <span class="font-semibold">{{ theme_id }}</span></p>
+
+    <form class="mt-6 grid gap-3" method="post" action="/free/site/preview">
+      <input type="hidden" name="theme_id" value="{{ theme_id }}">
+      <label class="grid gap-1">
+        <span class="text-sm font-semibold">Business name</span>
+        <input name="business_name" required class="rounded-xl border p-3" placeholder="Amigos Kinyozi & Nailbar">
+      </label>
+      <label class="grid gap-1">
+        <span class="text-sm font-semibold">WhatsApp or phone</span>
+        <input name="whatsapp" required class="rounded-xl border p-3" placeholder="+2547...">
+      </label>
+      <label class="grid gap-1">
+        <span class="text-sm font-semibold">Location (short)</span>
+        <input name="location_short" class="rounded-xl border p-3" placeholder="Nairobi">
+      </label>
+      <label class="grid gap-1">
+        <span class="text-sm font-semibold">Hours</span>
+        <input name="hours" class="rounded-xl border p-3" placeholder="Mon–Sat 9am–8pm">
+      </label>
+      <label class="grid gap-1">
+        <span class="text-sm font-semibold">Headline</span>
+        <input name="headline" class="rounded-xl border p-3" placeholder="Look sharp. Feel confident.">
+      </label>
+      <label class="grid gap-1">
+        <span class="text-sm font-semibold">Subheadline</span>
+        <input name="subheadline" class="rounded-xl border p-3" placeholder="Premium service with fast WhatsApp booking.">
+      </label>
+
+      <div class="rounded-2xl border bg-white p-4">
+        <div class="font-semibold">Catalog (optional)</div>
+        <div class="text-xs text-slate-600 mt-1">Up to 12 items supported. Use: Name | Price | Description</div>
+        <textarea name="catalog_text" class="mt-3 w-full rounded-xl border p-3 h-44"
+          placeholder="Beard Dye | KES 500 | Natural look, clean finish
+Premium Fade | KES 600 | High detail fade + lineup"></textarea>
+      </div>
+
+      <button class="rounded-2xl bg-slate-900 text-white font-semibold py-3">Preview</button>
+    </form>
+  </div>
+</body></html>

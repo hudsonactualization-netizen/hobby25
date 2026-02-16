@@ -1,0 +1,2 @@
+invoice_id,client_id,amount_kes,type,status,method,reference,issued_at,paid_at,notes
+INV-0001,CL-0001,5000,deposit,pending,mpesa,,2026-02-07,,""

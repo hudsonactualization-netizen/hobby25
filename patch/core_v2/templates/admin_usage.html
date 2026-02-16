@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Usage today (Admin)</h1>
+    <p class="muted">Per-workspace daily usage counters (quota enforcement).</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/admin/config">Admin Config</a>
+    <a class="btn" href="/app">Core Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Today</div>
+  <table class="table">
+    <tr><th>Workspace</th><th>Feature</th><th>Used</th><th>Day</th></tr>
+    {% for r in rows %}
+      <tr>
+        <td class="mono">{{ r.workspace_id }}</td>
+        <td class="mono">{{ r.feature_key }}</td>
+        <td class="mono">{{ r.used }}</td>
+        <td class="mono">{{ r.day_utc }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

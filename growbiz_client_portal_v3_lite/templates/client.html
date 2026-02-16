@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{ client.business_name }} — Change Request</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="title">{{ client.business_name }}</div>
+      <div class="small">Request an update</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Submit a change request</h2>
+      <p class="muted">Write your edits as one clear list. Example: “Change headline, update prices, replace photo.”</p>
+
+      {% if error %}
+        <div class="alert err">{{ error }}</div>
+      {% endif %}
+      {% if success %}
+        <div class="alert ok">Sent ✅ We received your request.</div>
+      {% endif %}
+
+      <form method="post" class="form">
+        <label>What do you want to change? <span class="req">*</span></label>
+        <textarea name="request_summary" placeholder="Example: Change hero headline + update services list" required></textarea>
+
+        <label>Extra details (optional)</label>
+        <textarea name="details" placeholder="Explain anything important."></textarea>
+
+        <label>Asset links (optional)</label>
+        <input name="asset_links" placeholder="Google Drive link / WhatsApp link / URL" />
+
+        <label>Urgency</label>
+        <select name="urgency">
+          <option value="normal">Normal</option>
+          <option value="high">High</option>
+        </select>
+
+        <input type="hidden" name="channel" value="portal"/>
+
+        <button class="btn" type="submit">Submit</button>
+      </form>
+
+      <p class="small muted">Tip: If you need to send images, use a Drive link or WhatsApp and paste the link above.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Business Dashboard</h1>
+    <p class="muted">Operate smarter and grow digitally without technical headaches.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn primary" href="/leads/new">Add Lead</a>
+    <a class="btn" href="/invoices/new">Invoice / Quote</a>
+    <a class="btn" href="/book/new">Booking Link</a>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="card"><div class="card-title">Leads</div><div class="big">{{ metrics.leads_total }}</div></div>
+  <div class="card"><div class="card-title">Bookings</div><div class="big">{{ metrics.bookings_total }}</div></div>
+  <div class="card"><div class="card-title">Invoices</div><div class="big">{{ metrics.invoices_total }}</div></div>
+  <div class="card"><div class="card-title">Credits</div><div class="big">{{ metrics.credits }}</div></div>
+</section>
+
+<section class="card">
+  <div class="card-title">Quick Links</div>
+  <div class="links">
+    <a href="/leads" class="chip">Leads</a>
+    <a href="/book" class="chip">Bookings</a>
+    <a href="/invoices" class="chip">Invoices</a>
+    <a href="/referrals" class="chip">Referrals</a>
+    <a href="/admin/referrals" class="chip">Admin referrals</a>
+  </div>
+</section>
+{% endblock %}

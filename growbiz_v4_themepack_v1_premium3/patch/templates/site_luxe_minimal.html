@@ -1,0 +1,73 @@
+<!doctype html>
+    <html lang="{{ meta.lang }}">
+    <head>
+      {% include 'partials/head_common.html' %}
+      <script type="application/ld+json">{{ meta.schema_json }}</script>
+    </head>
+    <body class="bg-[{{ theme.colors.bg }}] text-[{{ theme.colors.text }}]">
+      {% include 'partials/sticky_whatsapp.html' %}
+
+      <!-- Top bar -->
+      <header class="sticky top-0 z-40 backdrop-blur bg-[{{ theme.colors.bg_alpha }}] border-b border-[{{ theme.colors.border }}]">
+        <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
+          <a href="#top" class="font-bold tracking-tight">{{ business.business_name }}</a>
+          <nav class="hidden md:flex items-center gap-6 text-sm">
+            <a class="hover:underline" href="#services">Services</a>
+            {% if catalog.enabled %}<a class="hover:underline" href="#catalog">Catalog</a>{% endif %}
+            {% if gallery.enabled %}<a class="hover:underline" href="#gallery">Gallery</a>{% endif %}
+            <a class="hover:underline" href="#map">Location</a>
+            <a class="hover:underline" href="#reviews">Reviews</a>
+          </nav>
+          <a href="{{ business.whatsapp_link }}" class="inline-flex rounded-xl px-4 py-2 bg-[{{ theme.colors.primary }}] text-white font-semibold hover:opacity-95">WhatsApp</a>
+        </div>
+      </header>
+
+      <!-- Hero -->
+      <main id="top" class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+
+<div class="grid gap-10 md:grid-cols-2 items-center">
+  <div>
+    <div class="inline-flex items-center gap-2 rounded-full border border-[{{ theme.colors.border }}] bg-[{{ theme.colors.surface }}] px-3 py-1 text-xs">
+      <span class="h-2 w-2 rounded-full bg-[{{ theme.colors.primary }}]"></span>
+      {{ business.badge_text }}
+    </div>
+    <h1 class="mt-4 text-4xl md:text-5xl font-extrabold tracking-tight">
+      {{ business.headline }}
+    </h1>
+    <p class="mt-4 text-[{{ theme.colors.muted }}] text-lg">{{ business.subheadline }}</p>
+    <div class="mt-6 flex flex-col sm:flex-row gap-3">
+      <a href="{{ business.whatsapp_link }}" class="inline-flex rounded-2xl px-5 py-3 bg-[{{ theme.colors.primary }}] text-white font-semibold hover:opacity-95 justify-center">Chat on WhatsApp</a>
+      <a href="#services" class="inline-flex rounded-2xl px-5 py-3 border border-[{{ theme.colors.border }}] hover:bg-[{{ theme.colors.surface2 }}] justify-center">See services</a>
+    </div>
+    <div class="mt-6 grid grid-cols-2 gap-3 text-sm">
+      <div class="rounded-2xl border border-[{{ theme.colors.border }}] bg-[{{ theme.colors.surface }}] p-4">
+        <div class="font-semibold">Fast response</div>
+        <div class="text-[{{ theme.colors.muted }}] mt-1">{{ business.sla_text }}</div>
+      </div>
+      <div class="rounded-2xl border border-[{{ theme.colors.border }}] bg-[{{ theme.colors.surface }}] p-4">
+        <div class="font-semibold">Location</div>
+        <div class="text-[{{ theme.colors.muted }}] mt-1">{{ business.location_short }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="rounded-[32px] border border-[{{ theme.colors.border }}] bg-gradient-to-br from-[{{ theme.colors.gradient_from }}] to-[{{ theme.colors.gradient_to }}] p-1 shadow-sm">
+    <div class="rounded-[28px] bg-[{{ theme.colors.surface }}] overflow-hidden">
+      {% if business.hero_image_url %}
+        <img src="{{ business.hero_image_url }}" alt="Hero image" class="w-full h-[360px] object-cover">
+      {% else %}
+        <div class="h-[360px] flex items-center justify-center text-[{{ theme.colors.muted }}]">Add a hero photo for extra trust</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+      </main>
+
+      {% include 'partials/section_services.html' %}
+      {% if catalog.enabled %}{% include 'partials/section_catalog.html' %}{% endif %}
+      {% if gallery.enabled %}{% include 'partials/section_gallery.html' %}{% endif %}
+      {% include 'partials/section_reviews.html' %}
+      {% include 'partials/section_map.html' %}
+      {% include 'partials/footer_common.html' %}
+    </body>
+    </html>

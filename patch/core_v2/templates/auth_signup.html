@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Create account</h1>
+    <p class="muted">Email + password. Password must be at least 8 characters.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/login">Login</a>
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Sign up</div>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <form method="post" class="form">
+    <div class="row"><label>Email</label><input name="email" placeholder="you@email.com"/></div>
+    <div class="row"><label>Password</label><input type="password" name="password" placeholder="min 8 chars"/></div>
+    <div class="row">
+      <button class="btn primary" type="submit">Create</button>
+      <a class="btn" href="/login">Back</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

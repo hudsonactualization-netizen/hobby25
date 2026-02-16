@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Admin • Payments</h1>
+    <p class="muted">Approve/decline payment proofs.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/admin/settings/pricing?token={{ token }}">Settings → Pricing</a>
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Payment proofs</div>
+  {% if rows and rows|length %}
+    <div class="table">
+      <div class="trow thead">
+        <div>Time</div><div>Email</div><div>Amount</div><div>Tx</div><div>Status</div><div>Action</div>
+      </div>
+      {% for r in rows %}
+      <div class="trow">
+        <div class="mono tiny">{{ r.created_at_utc }}</div>
+        <div>{{ r.email }}</div>
+        <div class="mono">{{ r.amount }}</div>
+        <div class="mono">{{ r.tx_code }}</div>
+        <div><span class="chip">{{ r.status }}</span></div>
+        <div>
+          <form method="post" action="/admin/payments/{{ r.id }}/set?token={{ token }}" style="display:flex; gap:8px; align-items:center">
+            <select name="status">
+              <option value="pending" {% if r.status=="pending" %}selected{% endif %}>pending</option>
+              <option value="approved" {% if r.status=="approved" %}selected{% endif %}>approved</option>
+              <option value="declined" {% if r.status=="declined" %}selected{% endif %}>declined</option>
+            </select>
+            <button class="btn" type="submit">Update</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="muted">No proofs yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

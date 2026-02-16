@@ -1,0 +1,38 @@
+<!doctype html><html><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publish Status</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.card{border:1px solid #e5e7eb;border-radius:16px;padding:14px;margin:10px 0;background:#fff}
+.k{font-size:12px;color:#6b7280}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;background:#f3f4f6}
+</style>
+</head><body>
+<div class="container">
+  <h1>Website Publish Status</h1>
+  <p class="muted">Token: <b>{{ token }}</b></p>
+  <a class="btn secondary" href="/c/{{ token }}">← Back to portal</a>
+
+  {% for j in jobs %}
+    <div class="card">
+      <div class="k">Site</div>
+      <div><b>{{ j.site_slug }}</b></div>
+      <div class="k" style="margin-top:8px">Status</div>
+      <div class="badge">{{ j.status }}</div>
+      <div class="k" style="margin-top:8px">Detail</div>
+      <div>{{ j.status_detail or "-" }}</div>
+      <div class="k" style="margin-top:8px">Target</div>
+      <div>{{ j.target }}{% if j.custom_domain %} · {{ j.custom_domain }}{% endif %}</div>
+      <div class="k" style="margin-top:8px">Last update</div>
+      <div>{{ j.updated_at_utc }}</div>
+    </div>
+  {% endfor %}
+
+  {% if not jobs %}
+    <div class="card">
+      <b>No publishing jobs yet.</b>
+      <div class="muted">Once you request publishing, you’ll see status here.</div>
+    </div>
+  {% endif %}
+</div>
+</body></html>

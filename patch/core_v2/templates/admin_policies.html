@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Policies</h2>
+<form method="post">
+  <label><input type="checkbox" name="allow_exports" value="1" {% if p.allow_exports == "1" %}checked{% endif %}> Allow exports</label><br>
+  <label><input type="checkbox" name="allow_public_links" value="1" {% if p.allow_public_links == "1" %}checked{% endif %}> Allow public links</label><br><br>
+
+  <label>Maintenance window start (HH:MM)</label><br>
+  <input name="maintenance_window_start" value="{{ p.maintenance_window_start }}"><br><br>
+
+  <label>Maintenance window end (HH:MM)</label><br>
+  <input name="maintenance_window_end" value="{{ p.maintenance_window_end }}"><br><br>
+
+  <button type="submit">Save</button>
+</form>
+<p style="margin-top:12px">Tip: Use this to deliberately schedule downtime (your plan).</p>
+{% endblock %}

@@ -1,0 +1,32 @@
+<!doctype html><html><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Package Requests — Admin</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.card{border:1px solid #e5e7eb;border-radius:18px;background:#fff;padding:16px;margin:12px 0}
+.k{font-size:12px;color:#6b7280}
+</style>
+</head><body>
+<div class="container">
+  <h1>Package Requests</h1>
+  <p class="muted">Newest first.</p>
+  {% for r in reqs %}
+    <div class="card">
+      <div class="k">ID / Time</div>
+      <div><b>{{ r.id }}</b> — {{ r.created_at_utc }}</div>
+      <div class="k" style="margin-top:8px">Package</div>
+      <div>{{ r.package_id }}</div>
+      <div class="k" style="margin-top:8px">Business</div>
+      <div>{{ r.business_name }}</div>
+      <div class="k" style="margin-top:8px">WhatsApp</div>
+      <div>{{ r.whatsapp }}</div>
+      <div class="k" style="margin-top:8px">Notes</div>
+      <div>{{ r.notes or "-" }}</div>
+    </div>
+  {% endfor %}
+  {% if not reqs %}
+    <div class="card"><b>No requests yet.</b></div>
+  {% endif %}
+  <a class="btn secondary" href="/admin">Back</a>
+</div>
+</body></html>

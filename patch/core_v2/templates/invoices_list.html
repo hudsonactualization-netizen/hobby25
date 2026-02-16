@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Invoices & Quotations</h1>
+    <p class="muted">Create and download PDFs. Free tier may add a watermark.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn primary" href="/invoices/new">Create</a>
+    <a class="btn" href="/">Back to Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Recent</div>
+  {% if rows and rows|length %}
+    <div class="table">
+      <div class="trow thead">
+        <div>ID</div><div>Type</div><div>Business</div><div>Total</div><div>Date</div><div></div>
+      </div>
+      {% for r in rows %}
+      <div class="trow">
+        <div class="mono">{{ r.id }}</div>
+        <div>{{ "Invoice" if r.doc_type=="invoice" else "Quote" }}</div>
+        <div>{{ r.business_name }}</div>
+        <div>{{ settings.currency }} {{ "%.0f"|format(r.total) }}</div>
+        <div class="muted tiny">{{ r.created_at_utc }}</div>
+        <div><a class="chip" href="/invoices/{{ r.id }}">Open</a></div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="muted">No invoices yet. Click “Create”.</div>
+  {% endif %}
+</div>
+{% endblock %}

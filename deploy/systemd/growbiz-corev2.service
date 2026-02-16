@@ -1,0 +1,23 @@
+[Unit]
+Description=GrowBiz CoreV2 (gunicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=growbiz
+Group=growbiz
+WorkingDirectory=/opt/growbiz
+EnvironmentFile=/opt/growbiz/.env
+ExecStart=/opt/growbiz/.venv/bin/gunicorn -w 2 -b ${GROWBIZ_HOST}:${GROWBIZ_PORT} deploy.wsgi:app
+Restart=always
+RestartSec=3
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/growbiz
+
+[Install]
+WantedBy=multi-user.target

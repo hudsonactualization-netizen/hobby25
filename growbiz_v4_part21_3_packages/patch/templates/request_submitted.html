@@ -1,0 +1,16 @@
+<!doctype html><html><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request Submitted</title>
+<link rel="stylesheet" href="/static/style.css">
+</head><body>
+<div class="container">
+  <h1>✅ Request submitted</h1>
+  <p class="muted">We saved your request. You can now publish your starter site or wait for fulfillment.</p>
+  <div class="card">
+    <div><b>Request ID:</b> {{ req.id }}</div>
+    <div><b>Package:</b> {{ req.package_id }}</div>
+    <div><b>Business:</b> {{ req.business_name }}</div>
+  </div>
+  <a class="btn" href="/pricing">Back to packages</a>
+</div>
+</body></html>

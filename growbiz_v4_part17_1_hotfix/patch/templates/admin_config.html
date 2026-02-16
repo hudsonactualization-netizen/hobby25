@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Config • GrowBiz</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+<header class="topbar"><div class="container">
+  <div class="title">Config</div>
+  <div class="small"><a href="/admin" style="color:inherit">Back</a> • <a href="/admin/audit" style="color:inherit">Audit</a></div>
+</div></header>
+
+<main class="container">
+  <section class="card">
+    <h2>Loaded clients (from config.json)</h2>
+    {% if cfg and cfg.clients and cfg.clients|length > 0 %}
+      <div class="tableWrap">
+        <table>
+          <thead><tr><th>client_id</th><th>business_name</th><th>token</th><th>Subscription URL</th></tr></thead>
+          <tbody>
+            {% for c in cfg.clients %}
+            <tr>
+              <td class="small">{{ c.client_id }}</td>
+              <td class="small">{{ c.business_name }}</td>
+              <td class="small"><code>{{ c.token }}</code></td>
+              <td class="small"><code>/s/{{ c.token }}</code></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="alert err">No clients found in config.json. Subscription links will 404.</div>
+      <p class="small muted">Fix: run seed_demo.py again, or restore your original config.json from backup.</p>
+    {% endif %}
+
+    <h3 style="margin-top:18px">Raw config.json</h3>
+    <pre style="white-space:pre-wrap;background:#111827;color:#e5e7eb;padding:12px;border-radius:12px">{{ cfg_raw }}</pre>
+  </section>
+</main>
+</body></html>

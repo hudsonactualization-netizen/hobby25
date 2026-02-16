@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Lead • {{ row.id }}</h1>
+    <p class="muted">{{ row.name }} • {{ row.business or "—" }}</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn primary" href="/leads/outreach/{{ row.id }}">Generate outreach</a>
+    <a class="btn" href="/leads">Back</a>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-title">Contact</div>
+    <div class="muted tiny">Phone</div>
+    <div>{{ row.phone or "—" }}</div>
+    <div class="muted tiny" style="margin-top:8px">WhatsApp</div>
+    <div>{{ row.whatsapp or "—" }}</div>
+    <div class="muted tiny" style="margin-top:8px">Email</div>
+    <div>{{ row.email or "—" }}</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Profile</div>
+    <div class="muted tiny">Category</div><div>{{ row.category or "—" }}</div>
+    <div class="muted tiny" style="margin-top:8px">Location</div><div>{{ row.location or "—" }}</div>
+    <div class="muted tiny" style="margin-top:8px">Pain point</div><div>{{ row.pain_point or "—" }}</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Status</div>
+    <div class="big">{{ row.status }}</div>
+    <div class="muted tiny">Last outreach: {{ row.last_outreach_utc or "—" }} ({{ row.last_outreach_channel or "—" }})</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Update status</div>
+  <form method="post" class="form">
+    <div class="row">
+      <select name="status">
+        {% for s in ["new","contacted","warm","won","lost"] %}
+          <option value="{{ s }}" {% if row.status==s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="row">
+      <button class="btn primary" type="submit">Save</button>
+      <a class="btn" href="/leads/outreach/{{ row.id }}">Outreach</a>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="card-title">Notes</div>
+  <div class="muted">{{ row.notes or "—" }}</div>
+</div>
+{% endblock %}

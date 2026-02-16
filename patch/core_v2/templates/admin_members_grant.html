@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Admin • Grant plan</h1>
+    <p class="muted">Assign a plan + starting credits for an email.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/admin/members?token={{ token }}">Back</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Grant</div>
+  <form method="post" class="form">
+    <div class="row"><label>Email</label><input name="email" placeholder="client@email.com"/></div>
+    <div class="row"><label>Plan</label>
+      <select name="plan">
+        {% for p in plans %}
+          <option value="{{ p }}">{{ p }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="row"><label>Starting credits</label><input name="credits" value="0" class="mono"/></div>
+    <div class="row">
+      <button class="btn primary" type="submit">Save</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

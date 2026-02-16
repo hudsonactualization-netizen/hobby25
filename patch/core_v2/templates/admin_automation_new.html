@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>New automation rule</h1>
+    <p class="muted">Create a rule: event_type + condition + action.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/admin/automation">Back</a>
+  </div>
+</section>
+
+<div class="card">
+  {% if error %}
+    <div class="alert"><b>Error:</b> {{ error }}</div>
+  {% endif %}
+  <form method="post" class="form">
+    <label class="muted">Rule name</label>
+    <input name="name" placeholder="e.g. Reward referral conversion" />
+
+    <label class="muted">Event type</label>
+    <input name="event_type" placeholder="e.g. referral_converted" />
+
+    <label class="muted">Condition JSON</label>
+    <textarea name="condition_json" rows="4" class="mono">{}</textarea>
+    <div class="muted tiny">
+      Examples:
+      <span class="mono">{ "field":"package_id","equals":"standard" }</span>
+      • <span class="mono">{ "field":"notes","contains":"urgent" }</span>
+    </div>
+
+    <label class="muted">Action type</label>
+    <select name="action_type">
+      <option value="grant_credits">grant_credits</option>
+      <option value="create_document">create_document</option>
+      <option value="send_internal_notification">send_internal_notification</option>
+      <option value="queue_heavy_task">queue_heavy_task</option>
+    </select>
+
+    <label class="muted">Action payload JSON</label>
+    <textarea name="action_payload_json" rows="5" class="mono">{}</textarea>
+    <div class="muted tiny">
+      grant_credits: <span class="mono">{ "target_email":"user@example.com", "amount": 50 }</span><br/>
+      send_internal_notification: <span class="mono">{ "audience":"admin", "title":"...", "body":"..." }</span>
+    </div>
+
+    <button class="btn primary" type="submit">Create rule</button>
+  </form>
+</div>
+{% endblock %}

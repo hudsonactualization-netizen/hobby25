@@ -1,0 +1,3 @@
+#!/data/data/com.termux/files/usr/bin/sh
+cd /data/data/com.termux/files/home/growbiz_v3_stitched_demo/app
+exec python -m core_v2.worker

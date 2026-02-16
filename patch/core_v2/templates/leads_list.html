@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Leads Inbox</h1>
+    <p class="muted">Mini CRM: capture leads, generate outreach, track status.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn primary" href="/leads/new">Add lead</a>
+    <a class="btn" href="/leads/import">Import CSV</a>
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Filter</div>
+  <div class="links">
+    <a class="chip" href="/leads">All</a>
+    <a class="chip" href="/leads?status=new">New</a>
+    <a class="chip" href="/leads?status=contacted">Contacted</a>
+    <a class="chip" href="/leads?status=warm">Warm</a>
+    <a class="chip" href="/leads?status=won">Won</a>
+    <a class="chip" href="/leads?status=lost">Lost</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Recent</div>
+  {% if rows and rows|length %}
+    <div class="table">
+      <div class="trow thead">
+        <div>ID</div><div>Status</div><div>Name</div><div>Business</div><div>Location</div><div></div>
+      </div>
+      {% for r in rows %}
+      <div class="trow">
+        <div class="mono">{{ r.id }}</div>
+        <div>{{ r.status }}</div>
+        <div>{{ r.name }}</div>
+        <div>{{ r.business or "—" }}</div>
+        <div>{{ r.location or "—" }}</div>
+        <div><a class="chip" href="/leads/{{ r.id }}">Open</a></div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="muted">No leads yet. Click “Add lead”.</div>
+  {% endif %}
+</div>
+{% endblock %}

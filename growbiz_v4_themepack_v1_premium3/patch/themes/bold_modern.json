@@ -1,0 +1,22 @@
+{
+  "id": "bold_modern",
+  "meta_theme_color": "#ffffff",
+  "colors": {
+    "bg": "#ffffff",
+    "bg_alpha": "rgba(255,255,255,0.70)",
+    "text": "#0b1220",
+    "muted": "#475569",
+    "primary": "#0ea5e9",
+    "ring": "#7dd3fc",
+    "border": "#e2e8f0",
+    "surface": "#ffffff",
+    "surface2": "#f1f5f9",
+    "gradient_from": "#0ea5e9",
+    "gradient_to": "#22c55e"
+  },
+  "fonts": {
+    "google_font_url": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap",
+    "sans_family_css": "'Plus Jakarta Sans', ui-sans-serif, system-ui",
+    "sans_family_js": "['Plus Jakarta Sans','ui-sans-serif','system-ui']"
+  }
+}

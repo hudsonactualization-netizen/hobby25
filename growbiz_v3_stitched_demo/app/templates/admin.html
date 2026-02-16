@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GrowBiz Control Panel</title><link rel="stylesheet" href="/static/style.css"/></head>
+<body>
+<header class="topbar"><div class="container">
+  <div class="title">GrowBiz Control Panel <span class="badge">Stitched Demo</span></div>
+  <div class="small"><a href="/admin/logout" style="color:inherit">Logout</a></div>
+</div></header>
+<main class="container">
+<section class="card">
+  <h2>Registry (demo preloaded)</h2>
+  {% if reg.ok %}<div class="alert ok">Loaded ✅ {'{'} reg.path {'}'}</div>{% else %}<div class="alert err">{'{'} reg.error {'}'}</div>{% endif %}
+  <form method="post" action="/admin/upload_registry" enctype="multipart/form-data" class="row">
+    <input type="file" name="file" accept=".xlsx" required/>
+    <button class="btn" type="submit">Upload Registry</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Demo client links</h2>
+  <div class="muted">Use these links to test the client side:</div>
+  <ul>
+  {% for c in cfg.clients %}
+    <li><span class="b">{'{'} c.business_name {'}'}</span> — Change: <code>/c/{'{'} c.token {'}'}</code> • Pay: <code>/p/{'{'} c.token {'}'}</code></li>
+  {% endfor %}
+  </ul>
+  <div class="small muted">Demo token for CL-0001: <code>8kb2kDRzVUVkq0bR</code></div>
+</section>
+
+<section class="card">
+  <h2>Export Factory JSON (demo)</h2>
+  <form method="get" action="/admin/export_client_json" class="row">
+    <input name="client_id" value="CL-0001" required/>
+    <button class="btn" type="submit">Download JSON</button>
+  </form>
+</section>
+</main></body></html>

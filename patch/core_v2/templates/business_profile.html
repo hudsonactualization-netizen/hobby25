@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Business Profile</h1>
+    <p class="muted">Update what GrowBiz uses to tailor your tools.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="card" style="max-width:720px;">
+  <div class="card-title">Profile</div>
+  {% if saved %}<p class="muted">✅ Saved.</p>{% endif %}
+  <form method="POST" action="/me/business" style="margin-top:10px;">
+    <label class="muted">Business name</label>
+    <input name="business_name" required value="{{ p.business_name or '' }}"
+      style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+    <div style="height:10px;"></div>
+
+    <label class="muted">WhatsApp</label>
+    <input name="whatsapp" value="{{ p.whatsapp or '' }}"
+      style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+    <div style="height:10px;"></div>
+
+    <label class="muted">Category</label>
+    <input name="category" value="{{ p.category or '' }}"
+      style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+    <div style="height:10px;"></div>
+
+    <label class="muted">Primary goal</label>
+    <input name="primary_goal" value="{{ p.primary_goal or '' }}"
+      style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+    <div style="margin-top:14px;">
+      <button class="btn" type="submit">Save</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+
+# ---- Part 28: memberships / entitlements ----
+
+def _ensure_memberships_tables(con):
+    con.execute(\"\"\"CREATE TABLE IF NOT EXISTS memberships (
+        email TEXT PRIMARY KEY,
+        created_at_utc TEXT NOT NULL,
+        updated_at_utc TEXT NOT NULL,
+        plan TEXT NOT NULL,
+        credits INTEGER NOT NULL DEFAULT 0,
+        status TEXT NOT NULL DEFAULT 'active',
+        last_actor TEXT
+    )\"\"\")
+    con.commit()
+
+def upsert_membership(email: str, plan: str, credits: int, status: str="active", actor: str="admin"):
+    ensure_schema()
+    con = connect()
+    try:
+        _ensure_memberships_tables(con)
+        now = _now_utc()
+        row = con.execute("SELECT email FROM memberships WHERE email=?", (email,)).fetchone()
+        if row:
+            con.execute("UPDATE memberships SET plan=?, credits=?, status=?, updated_at_utc=?, last_actor=? WHERE email=?",
+                        (plan, int(credits), status, now, actor, email))
+        else:
+            con.execute("INSERT INTO memberships (email, created_at_utc, updated_at_utc, plan, credits, status, last_actor) VALUES (?,?,?,?,?,?,?)",
+                        (email, now, now, plan, int(credits), status, actor))
+        con.commit()
+    finally:
+        con.close()
+
+def get_membership(email: str):
+    ensure_schema()
+    con = connect()
+    try:
+        _ensure_memberships_tables(con)
+        r = con.execute("SELECT * FROM memberships WHERE email=?", (email,)).fetchone()
+        return dict(r) if r else None
+    finally:
+        con.close()
+
+def list_memberships(limit: int=200):
+    ensure_schema()
+    con = connect()
+    try:
+        _ensure_memberships_tables(con)
+        rows = con.execute("SELECT * FROM memberships ORDER BY updated_at_utc DESC LIMIT ?", (int(limit),)).fetchall()
+        return [dict(r) for r in rows]
+    finally:
+        con.close()
+
+def add_credits(email: str, delta: int, actor: str="system"):
+    ensure_schema()
+    con = connect()
+    try:
+        _ensure_memberships_tables(con)
+        now = _now_utc()
+        r = con.execute("SELECT credits, plan, status FROM memberships WHERE email=?", (email,)).fetchone()
+        if not r:
+            # create implicit free member
+            con.execute("INSERT INTO memberships (email, created_at_utc, updated_at_utc, plan, credits, status, last_actor) VALUES (?,?,?,?,?,?,?)",
+                        (email, now, now, "free", max(0,int(delta)), "active", actor))
+        else:
+            newc = max(0, int(r["credits"]) + int(delta))
+            con.execute("UPDATE memberships SET credits=?, updated_at_utc=?, last_actor=? WHERE email=?",
+                        (newc, now, actor, email))
+        con.commit()
+    finally:
+        con.close()
+
+# helper for Part 28: fetch a proof
+def get_payment_proof(proof_id: str):
+    ensure_schema()
+    con = connect()
+    try:
+        _ensure_payments_tables(con)
+        r = con.execute("SELECT * FROM payment_proofs WHERE id=?", (proof_id,)).fetchone()
+        return dict(r) if r else None
+    finally:
+        con.close()

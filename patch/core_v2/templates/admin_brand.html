@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Brand / White-label Settings</h2>
+<form method="post">
+  <label>Brand name</label><br>
+  <input name="brand_name" value="{{ b.brand_name }}" style="width:100%"><br><br>
+
+  <label>Logo URL (optional)</label><br>
+  <input name="logo_url" value="{{ b.logo_url }}" style="width:100%"><br><br>
+
+  <label>Accent color</label><br>
+  <input name="accent" value="{{ b.accent }}" style="width:200px"><br><br>
+
+  <label><input type="checkbox" name="hide_watermark" value="1" {% if b.hide_watermark %}checked{% endif %}> Hide GrowBiz watermark</label><br><br>
+
+  <button type="submit">Save</button>
+</form>
+<p style="margin-top:16px">Brand CSS: <code>/brand.css</code></p>
+{% endblock %}

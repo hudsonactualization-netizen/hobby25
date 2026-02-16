@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Admin — Change Requests</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="title">Admin: Change Requests</div>
+      <div class="small"><a href="/" style="color:inherit">Home</a> • <a href="/admin/export_csv" style="color:inherit">Export CSV</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Latest requests</h2>
+      <p class="muted">Update status to manage workflow.</p>
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Client</th><th>Submitted</th><th>Urgency</th><th>Summary</th><th>Status</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in rows %}
+              <tr>
+                <td>#{{ r["id"] }}</td>
+                <td><div class="b">{{ r["business_name"] }}</div><div class="small muted">{{ r["client_id"] }}</div></td>
+                <td class="small">{{ r["submitted_at_utc"] }}</td>
+                <td class="small">{{ r["urgency"] }}</td>
+                <td>
+                  <div class="b">{{ r["request_summary"] }}</div>
+                  {% if r["details"] %}<div class="small muted">Details: {{ r["details"] }}</div>{% endif %}
+                  {% if r["asset_links"] %}<div class="small muted">Assets: {{ r["asset_links"] }}</div>{% endif %}
+                </td>
+                <td class="small">{{ r["status"] }}</td>
+                <td>
+                  <form method="post" action="/admin/set_status" class="row" style="gap:6px">
+                    <input type="hidden" name="id" value="{{ r['id'] }}"/>
+                    <select name="status">
+                      {% for s in ["new","in_scope","quoted","approved","in_progress","done","rejected"] %}
+                        <option value="{{ s }}" {% if s==r["status"] %}selected{% endif %}>{{ s }}</option>
+                      {% endfor %}
+                    </select>
+                    <button class="btn ghost" type="submit">Save</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Sync to Registry (optional)</h2>
+      <p class="muted">If you want these requests inside your Part 01 Registry XLSX, run:</p>
+      <pre class="code">python sync_to_registry.py --registry "GrowBiz_v3_Client_Registry_Template.xlsx"</pre>
+    </section>
+  </main>
+</body>
+</html>

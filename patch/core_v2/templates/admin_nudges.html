@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Nudges</h1>
+    <p class="muted">Recent upgrade nudges fired by the policy engine.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/billing">Billing</a>
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div style="overflow:auto;">
+    <table style="width:100%; border-collapse:collapse;">
+      <thead>
+        <tr class="muted">
+          <th style="text-align:left; padding:8px;">ID</th>
+          <th style="text-align:left; padding:8px;">Time</th>
+          <th style="text-align:left; padding:8px;">Email</th>
+          <th style="text-align:left; padding:8px;">Key</th>
+          <th style="text-align:left; padding:8px;">Severity</th>
+          <th style="text-align:left; padding:8px;">Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for e in events %}
+        <tr>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ e.id }}</td>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ e.created_at_utc }}</td>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ e.email }}</td>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);"><code>{{ e.nudge_key }}</code></td>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ e.severity }}</td>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ e.detail }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

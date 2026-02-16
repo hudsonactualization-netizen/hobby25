@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Subscription • {{ client.business_name }}</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head><body>
+<header class="topbar"><div class="container">
+  <div class="title">{{ client.business_name }} — Subscription</div>
+  <div class="small">Client portal</div>
+</div></header>
+<main class="container">
+  <section class="card">
+    <h2>Your plan</h2>
+    {% if sub %}
+      <div class="row" style="flex-direction:column;align-items:flex-start">
+        <div><b>Status:</b> <span class="badge">{{ sub.status }}</span></div>
+        <div><b>Plan:</b> {{ sub.plan }}</div>
+        <div><b>Price:</b> KES {{ sub.amount_kes }} / {{ sub.period }}</div>
+        <div><b>Next due:</b> {{ sub.next_due_utc or "" }}</div>
+      </div>
+    {% else %}
+      <div class="alert err">No subscription yet. Contact support.</div>
+    {% endif %}
+  </section>
+  <section class="card">
+    <h2>Submit renewal payment</h2>
+    {% if success %}<div class="alert ok">Submitted ✅ We’ll confirm shortly.</div>{% endif %}
+    {% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+    <form method="post" class="row" style="flex-direction:column;gap:10px;align-items:stretch">
+      <input name="amount_kes" placeholder="Amount (KES)" required />
+      <select name="method"><option value="mpesa">mpesa</option><option value="bank">bank</option><option value="card">card</option></select>
+      <input name="reference" placeholder="Mpesa / bank reference" required />
+      <input name="notes" placeholder="Notes (optional)" />
+      <button class="btn" type="submit">Submit payment</button>
+    </form>
+  </section>
+</main>
+</body></html>

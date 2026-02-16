@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>New notification</h1>
+    <p class="muted">Create a message to send later.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/admin/notifications">Back</a>
+  </div>
+</section>
+
+<div class="card">
+  {% if error %}
+    <div class="alert"><b>Error:</b> {{ error }}</div>
+  {% endif %}
+  <form method="post" class="form">
+    <label class="muted">Channel</label>
+    <select name="channel">
+      <option value="internal">internal</option>
+      <option value="whatsapp">whatsapp</option>
+      <option value="email">email</option>
+    </select>
+
+    <label class="muted">Audience</label>
+    <input name="audience" placeholder="internal: admin • whatsapp: +2547... • email: user@example.com" />
+
+    <label class="muted">Title</label>
+    <input name="title" placeholder="e.g. Your GrowBiz order is ready" />
+
+    <label class="muted">Body</label>
+    <textarea name="body" rows="6"></textarea>
+
+    <button class="btn primary" type="submit">Create</button>
+  </form>
+</div>
+{% endblock %}

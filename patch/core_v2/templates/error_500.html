@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>500 — Server Error</h1>
+    <p class="muted">Something broke. If you're admin, check logs.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/admin/logs">Admin Logs</a>
+    <a class="btn" href="/status">Status</a>
+  </div>
+</section>
+{% endblock %}

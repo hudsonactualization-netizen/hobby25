@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>GrowBiz Control Panel v3</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <div class="title">GrowBiz Control Panel <span class="badge">v3 All-in-One</span></div>
+    <div class="small">Local • Admin</div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h2>1) Registry (.xlsx)</h2>
+    {% if reg.ok %}
+      <div class="alert ok">Loaded ✅ {{ reg.path }}</div>
+    {% else %}
+      <div class="alert err">Not loaded: {{ reg.error }} ({{ reg.path }})</div>
+    {% endif %}
+    <form method="post" action="/admin/upload_registry" enctype="multipart/form-data" class="row">
+      <input type="file" name="file" accept=".xlsx" required />
+      <button class="btn" type="submit">Upload Registry</button>
+    </form>
+    {% if counts %}
+      <div class="kpis">
+        <div class="kpi"><div class="n">{{ counts.clients_total }}</div><div class="l">Clients</div></div>
+        <div class="kpi"><div class="n">{{ counts.sites_total }}</div><div class="l">Sites</div></div>
+        <div class="kpi"><div class="n">{{ counts.registry_payments_total }}</div><div class="l">Registry Payments</div></div>
+        <div class="kpi"><div class="n">{{ counts.registry_change_requests_total }}</div><div class="l">Registry ChangeReq</div></div>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>2) Client tokens</h2>
+      <p class="muted">Generate secret links for each client (for change requests + payments).</p>
+      <form method="post" action="/admin/add_client_token" class="row">
+        <input name="client_id" placeholder="CL-0002" required />
+        <input name="business_name" placeholder="Business Name" required />
+        <input name="contact_whatsapp" placeholder="+2547..." />
+        <button class="btn" type="submit">Generate token</button>
+      </form>
+      <div class="list">
+        {% for c in cfg.clients %}
+          <div class="item">
+            <div>
+              <div class="b">{{ c.business_name }}</div>
+              <div class="small muted">Client ID: {{ c.client_id }} • Token: {{ c.token }}</div>
+              <div class="small muted">Change: /c/{{ c.token }} • Pay: /p/{{ c.token }}</div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3) Export Factory JSON</h2>
+      <p class="muted">Download Part 04 input JSON for a client.</p>
+      <form method="get" action="/admin/export_client_json" class="row">
+        <input name="client_id" placeholder="CL-0001" required />
+        <button class="btn" type="submit">Download JSON</button>
+      </form>
+      <p class="small muted">Then run Part 04: <code>python factory.py --input CL-0001_client_export.json</code></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4) Change Requests (latest)</h2>
+    <div class="row">
+      <a class="btn ghost" href="/admin/export_change_requests_csv">Export CSV</a>
+    </div>
+    <div class="tableWrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Client</th><th>Submitted</th><th>Urgency</th><th>Summary</th><th>Status</th><th>Update</th></tr>
+        </thead>
+        <tbody>
+          {% for r in cr %}
+            <tr>
+              <td>#{{ r["id"] }}</td>
+              <td class="small">{{ r["client_id"] }}<div class="small muted">{{ r["business_name"] }}</div></td>
+              <td class="small">{{ r["submitted_at_utc"] }}</td>
+              <td class="small">{{ r["urgency"] }}</td>
+              <td>
+                <div class="b">{{ r["request_summary"] }}</div>
+                {% if r["details"] %}<div class="small muted">Details: {{ r["details"] }}</div>{% endif %}
+                {% if r["asset_links"] %}<div class="small muted">Assets: {{ r["asset_links"] }}</div>{% endif %}
+              </td>
+              <td class="small">{{ r["status"] }}</td>
+              <td>
+                <form method="post" action="/admin/set_cr_status" class="row" style="gap:6px">
+                  <input type="hidden" name="id" value="{{ r['id'] }}"/>
+                  <select name="status">
+                    {% for s in ["new","in_scope","quoted","approved","in_progress","done","rejected"] %}
+                      <option value="{{ s }}" {% if s==r["status"] %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                  </select>
+                  <button class="btn ghost" type="submit">Save</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>5) Payments (latest)</h2>
+    <div class="row">
+      <a class="btn ghost" href="/admin/export_payments_csv">Export payments CSV</a>
+    </div>
+    <div class="tableWrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Client</th><th>Invoice</th><th>KES</th><th>Type</th><th>Method</th><th>Ref</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for r in pays %}
+            <tr>
+              <td>#{{ r["id"] }}</td>
+              <td class="small">{{ r["client_id"] }}</td>
+              <td class="small">{{ r["invoice_id"] }}</td>
+              <td class="small">{{ r["amount_kes"] }}</td>
+              <td class="small">{{ r["payment_type"] }}</td>
+              <td class="small">{{ r["method"] }}</td>
+              <td class="small">{{ r["reference"] }}</td>
+              <td class="small">{{ r["status"] }}</td>
+              <td>
+                <form method="post" action="/admin/confirm_payment" style="display:inline">
+                  <input type="hidden" name="id" value="{{ r['id'] }}"/>
+                  <button class="btn ghost" type="submit">Confirm</button>
+                </form>
+                <form method="post" action="/admin/reject_payment" style="display:inline">
+                  <input type="hidden" name="id" value="{{ r['id'] }}"/>
+                  <button class="btn ghost" type="submit">Reject</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>6) Subscriptions</h2>
+    <div class="row">
+      <a class="btn ghost" href="/admin/export_subscriptions_csv">Export subscriptions CSV</a>
+    </div>
+    <h3 style="margin:10px 0 6px">Add subscription</h3>
+    <form method="post" action="/admin/add_subscription" class="row">
+      <input name="client_id" placeholder="CL-0001" required />
+      <input name="plan" placeholder="Starter Care" />
+      <select name="period"><option value="monthly">monthly</option><option value="annual">annual</option></select>
+      <input name="amount_kes" placeholder="1500" />
+      <select name="status"><option value="active">active</option><option value="inactive">inactive</option></select>
+      <input name="next_due_utc" placeholder="2026-03-07T00:00:00Z (optional)" />
+      <input name="notes" placeholder="Notes (optional)" />
+      <button class="btn" type="submit">Add</button>
+    </form>
+
+    <div class="tableWrap" style="margin-top:10px">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Client</th><th>Plan</th><th>Status</th><th>Period</th><th>KES</th><th>Started</th><th>Next Due</th></tr>
+        </thead>
+        <tbody>
+          {% for r in subs %}
+            <tr>
+              <td>#{{ r["id"] }}</td>
+              <td class="small">{{ r["client_id"] }}</td>
+              <td class="small">{{ r["plan"] }}</td>
+              <td class="small">{{ r["status"] }}</td>
+              <td class="small">{{ r["period"] }}</td>
+              <td class="small">{{ r["amount_kes"] }}</td>
+              <td class="small">{{ r["started_at_utc"] }}</td>
+              <td class="small">{{ r["next_due_utc"] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Client URLs</h2>
+    <p class="muted">Send these links to the client (replace 127.0.0.1 with your host if deployed).</p>
+    <div class="list">
+      {% for c in cfg.clients %}
+        <div class="item">
+          <div>
+            <div class="b">{{ c.business_name }}</div>
+            <div class="small muted">Change requests: <code>/c/{{ c.token }}</code></div>
+            <div class="small muted">Payments: <code>/p/{{ c.token }}</code></div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+</body>
+</html>

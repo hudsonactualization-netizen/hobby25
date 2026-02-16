@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:980px;margin:0 auto">
+  <h2>Marketing Leads</h2>
+  <table style="width:100%; border-collapse:collapse">
+    <tr><th>ID</th><th>Created</th><th>Email</th><th>Name</th><th>Business</th><th>Ref</th><th>Source</th></tr>
+    {% for l in leads %}
+    <tr>
+      <td>{{l.id}}</td><td>{{l.created_at_utc}}</td><td>{{l.email}}</td><td>{{l.name}}</td>
+      <td>{{l.business_type}}</td><td>{{l.ref_code}}</td><td>{{l.source}}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Admin — Payments & Subscriptions</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="title">Admin: Payments & Subscriptions</div>
+      <div class="small"><a href="/" style="color:inherit">Home</a> • <a href="/admin/export_payments_csv" style="color:inherit">Export payments</a> • <a href="/admin/export_subscriptions_csv" style="color:inherit">Export subscriptions</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Payments (latest)</h2>
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Client</th><th>Invoice</th><th>KES</th><th>Type</th><th>Method</th><th>Ref</th><th>Status</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in pays %}
+              <tr>
+                <td>#{{ r["id"] }}</td>
+                <td class="small">{{ r["client_id"] }}</td>
+                <td class="small">{{ r["invoice_id"] }}</td>
+                <td class="small">{{ r["amount_kes"] }}</td>
+                <td class="small">{{ r["payment_type"] }}</td>
+                <td class="small">{{ r["method"] }}</td>
+                <td class="small">{{ r["reference"] }}</td>
+                <td class="small">{{ r["status"] }}</td>
+                <td>
+                  <form method="post" action="/admin/confirm_payment" style="display:inline">
+                    <input type="hidden" name="id" value="{{ r['id'] }}"/>
+                    <button class="btn ghost" type="submit">Confirm</button>
+                  </form>
+                  <form method="post" action="/admin/reject_payment" style="display:inline">
+                    <input type="hidden" name="id" value="{{ r['id'] }}"/>
+                    <button class="btn ghost" type="submit">Reject</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Add subscription (maintenance)</h2>
+      <form method="post" action="/admin/add_subscription" class="row">
+        <input name="client_id" placeholder="CL-0001" required />
+        <input name="plan" placeholder="Starter Care" />
+        <select name="period">
+          <option value="monthly">monthly</option>
+          <option value="annual">annual</option>
+        </select>
+        <input name="amount_kes" placeholder="1500" />
+        <select name="status">
+          <option value="active">active</option>
+          <option value="inactive">inactive</option>
+        </select>
+        <input name="next_due_utc" placeholder="2026-03-07T00:00:00Z (optional)" />
+        <input name="notes" placeholder="Notes (optional)" />
+        <button class="btn" type="submit">Add</button>
+      </form>
+      <p class="small muted">If you want Registry sync, run: <code>python sync_payments_to_registry.py --registry "GrowBiz_v3_Client_Registry_Template.xlsx"</code></p>
+    </section>
+
+    <section class="card">
+      <h2>Subscriptions (latest)</h2>
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Client</th><th>Plan</th><th>Status</th><th>Period</th><th>KES</th><th>Started</th><th>Next Due</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in subs %}
+              <tr>
+                <td>#{{ r["id"] }}</td>
+                <td class="small">{{ r["client_id"] }}</td>
+                <td class="small">{{ r["plan"] }}</td>
+                <td class="small">{{ r["status"] }}</td>
+                <td class="small">{{ r["period"] }}</td>
+                <td class="small">{{ r["amount_kes"] }}</td>
+                <td class="small">{{ r["started_at_utc"] }}</td>
+                <td class="small">{{ r["next_due_utc"] }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

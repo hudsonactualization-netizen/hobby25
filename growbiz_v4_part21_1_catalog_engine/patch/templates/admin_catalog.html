@@ -1,0 +1,28 @@
+<!doctype html><html><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog — Admin</title>
+<link rel="stylesheet" href="/static/style.css">
+</head><body>
+<div class="container">
+<h1>Product / Service Catalog</h1>
+<form method="post" action="/admin/catalog/add" class="card">
+  <h3>Add item</h3>
+  <input name="title" placeholder="Service name" required>
+  <textarea name="description" placeholder="Short description"></textarea>
+  <input name="price" placeholder="Price (KES)" required>
+  <select name="kind">
+    <option value="service">Service</option>
+    <option value="product">Product</option>
+  </select>
+  <button class="btn">Add</button>
+</form>
+
+<div class="card">
+  <h3>Active items</h3>
+  {% for i in items %}
+    <div><b>{{ i.title }}</b> — {{ i.kind }} — {{ i.price }}</div>
+  {% endfor %}
+</div>
+<a class="btn secondary" href="/admin">Back</a>
+</div>
+</body></html>

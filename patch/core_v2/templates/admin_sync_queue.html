@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Sync Queue (Offline Migration Stub)</h2>
+<table style="width:100%; border-collapse:collapse">
+<tr><th>ID</th><th>Time</th><th>Kind</th><th>Status</th><th>Payload</th></tr>
+{% for it in items %}
+<tr>
+  <td>{{ it.id }}</td>
+  <td>{{ it.ts_utc }}</td>
+  <td>{{ it.kind }}</td>
+  <td>{{ it.status }}</td>
+  <td><pre style="white-space:pre-wrap">{{ it.payload | tojson }}</pre></td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

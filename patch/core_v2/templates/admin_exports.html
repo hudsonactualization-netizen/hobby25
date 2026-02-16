@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Exports</h1>
+    <p class="muted">Export generated sites into deploy-ready ZIPs (GitHub Pages / Netlify / Vercel).</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="grid" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+  <div class="card">
+    <div class="card-title">New export</div>
+    <form method="POST" action="/admin/exports/new" style="margin-top:10px;">
+      <label class="muted">Generated site</label>
+      <select name="site_slug" style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+        {% for s in sites %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+      </select>
+      <div style="height:10px;"></div>
+      <label class="muted">Target</label>
+      <select name="target" style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+        <option value="generic">Generic ZIP</option>
+        <option value="github_pages">GitHub Pages</option>
+        <option value="netlify">Netlify</option>
+        <option value="vercel">Vercel</option>
+      </select>
+      <div style="height:10px;"></div>
+      <label class="muted">Label (optional)</label>
+      <input name="label" placeholder="e.g. client-name" style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+      <div style="margin-top:12px;">
+        <button class="btn" type="submit">Create export</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Recent export jobs</div>
+    <div style="margin-top:10px;">
+      {% if jobs|length == 0 %}
+        <p class="muted">No export jobs yet.</p>
+      {% endif %}
+      {% for j in jobs %}
+        <div style="padding:10px; border:1px solid rgba(255,255,255,.10); border-radius:14px; margin-bottom:10px;">
+          <div><b>#{{ j.id }}</b> — {{ j.site_slug }} ({{ j.target }})</div>
+          <div class="muted">{{ j.created_at_utc }} • {{ j.status }} • {{ j.status_detail }}</div>
+          <div style="margin-top:8px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn" href="/admin/exports/{{ j.id }}">Open</a>
+            {% if j.file_path %}<a class="btn" href="/admin/exports/{{ j.id }}/download">Download</a>{% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

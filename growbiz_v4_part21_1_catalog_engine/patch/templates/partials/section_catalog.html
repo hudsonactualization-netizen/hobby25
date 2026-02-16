@@ -1,0 +1,13 @@
+<section class="catalog">
+  <h2>Our Services</h2>
+  <div class="grid">
+    {% for i in catalog %}
+      <div class="card">
+        <h3>{{ i.title }}</h3>
+        <p>{{ i.description }}</p>
+        <div class="price">{{ i.price }}</div>
+        <a class="btn" href="https://wa.me/{{ business.whatsapp_link | replace('+','') }}?text=I%20want%20{{ i.title }}">Order / Book</a>
+      </div>
+    {% endfor %}
+  </div>
+</section>

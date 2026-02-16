@@ -1,0 +1,23 @@
+{
+  "client_id": "CL-0001",
+  "business_name": "Amigos Kinyozi & Nailbar",
+  "city": "Nairobi",
+  "whatsapp_e164": "+254700000000",
+  "email": "",
+  "tagline": "Look sharp. Feel confident.",
+  "about": "We offer premium grooming services with a clean, modern finish. Walk-ins welcome and appointments available. Trusted locally for consistent quality and great customer care.",
+  "services": [
+    "Haircut",
+    "Manicure",
+    "Pedicure",
+    "Beard trim"
+  ],
+  "hours": "Mon–Sat 9:00am–8:00pm",
+  "address": "Westlands, Nairobi",
+  "mode": "client-owned",
+  "facebook": "",
+  "instagram": "",
+  "tiktok": "",
+  "seo_description": "Premium grooming services in Nairobi. Book via WhatsApp.",
+  "seo_keywords": "kinyozi, nailbar, grooming, Nairobi"
+}

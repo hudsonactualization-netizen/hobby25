@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>API keys</h1>
+    <p class="muted">Create keys for integrations (automation, forms, external tools).</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/app">Dashboard</a>
+  </div>
+</section>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">Create new key</div>
+    <form method="post" class="form">
+      <input type="hidden" name="action" value="create" />
+      <label class="muted">Label</label>
+      <input name="label" placeholder="e.g. Zapier, Form, Partner integration" />
+      <button class="btn primary" type="submit">Create key</button>
+    </form>
+
+    {% if created %}
+      <div class="alert" style="margin-top:12px">
+        <b>Copy this key now (shown once):</b><br/>
+        <div class="mono" style="margin-top:8px; word-break:break-all">{{ created.api_key }}</div>
+        <div class="muted tiny">Key ID: <span class="mono">{{ created.key_id }}</span></div>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-title">Existing keys</div>
+    {% if keys and keys|length %}
+      <table class="table">
+        <thead><tr><th>ID</th><th>Label</th><th>Created</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        {% for k in keys %}
+          <tr>
+            <td class="mono">{{ k.key_id }}</td>
+            <td>{{ k.label }}</td>
+            <td class="mono">{{ k.created_at_utc }}</td>
+            <td class="mono">{% if k.revoked %}revoked{% else %}active{% endif %}</td>
+            <td>
+              {% if not k.revoked %}
+              <form method="post" style="display:inline">
+                <input type="hidden" name="action" value="revoke" />
+                <input type="hidden" name="key_id" value="{{ k.key_id }}" />
+                <button class="btn" type="submit">Revoke</button>
+              </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="muted">No API keys yet.</div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Usage</div>
+  <div class="mono">
+    curl -H "X-API-Key: &lt;KEY&gt;" http://127.0.0.1:5800/api/v1/health
+  </div>
+  <div class="muted tiny">For webhooks: POST JSON to /webhooks/inbound?source=...&type=...</div>
+</div>
+{% endblock %}

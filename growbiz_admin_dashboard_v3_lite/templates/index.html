@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GrowBiz Admin Dashboard v3 (Lite)</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="title">GrowBiz Admin Dashboard <span class="badge">v3 Lite</span></div>
+      <div class="small" id="registryPath">Registry: —</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1) Load Registry</h2>
+      <p class="muted">Upload your Part 01 Registry (.xlsx). This dashboard will read it locally.</p>
+      <div class="row">
+        <input id="file" type="file" accept=".xlsx" />
+        <button class="btn" id="btnUpload">Upload</button>
+        <button class="btn ghost" id="btnRefresh">Refresh</button>
+      </div>
+      <div class="small" id="uploadStatus"></div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>2) Summary</h2>
+        <div class="kpis" id="kpis"></div>
+      </div>
+
+      <div class="card">
+        <h2>3) Quick Export</h2>
+        <p class="muted">Export a client JSON for Part 04 Factory CLI.</p>
+        <div class="row">
+          <input id="clientId" placeholder="CL-0001" />
+          <button class="btn" id="btnExport">Download JSON</button>
+        </div>
+        <div class="small muted">Tip: Copy the client_id from the Clients table below.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="Clients">Clients</button>
+        <button class="tab" data-tab="Sites">Sites</button>
+        <button class="tab" data-tab="Payments">Payments</button>
+        <button class="tab" data-tab="ChangeRequests">Change Requests</button>
+      </div>
+      <div id="tableWrap" class="tableWrap"></div>
+    </section>
+
+    <section class="card">
+      <h2>Next steps</h2>
+      <ol class="muted">
+        <li>Use <b>Quick Export</b> to download a client JSON.</li>
+        <li>Run Part 04 Factory CLI using that JSON to generate a site.</li>
+        <li>Run Part 05 Deploy Helper to deploy and get a live URL.</li>
+        <li>Paste the live URL back into Part 01 Registry → Sites.deploy_url.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Billing</h1>
+    <p class="muted">Your plan controls feature access and quotas.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px;">
+  {% for p in plans %}
+  <div class="card">
+    <div class="card-title">{{ p.name }}</div>
+    <p class="muted" style="margin-top:6px;">
+      {% if p.price_kes == 0 %}<b>Free</b>{% else %}<b>KES {{ p.price_kes }}</b> / {{ p.billing_period }}{% endif %}
+    </p>
+    <div style="margin-top:10px;">
+      <div class="muted">Features</div>
+      <ul>
+        {% for k,v in p.features.items() %}<li>{{ k }}: {{ v }}</li>{% endfor %}
+      </ul>
+      <div class="muted" style="margin-top:8px;">Limits</div>
+      <ul>
+        {% for k,v in p.limits.items() %}<li>{{ k }}: {{ v }}</li>{% endfor %}
+      </ul>
+    </div>
+    <form method="POST" action="/billing/upgrade" style="margin-top:12px;">
+      <input type="hidden" name="plan_id" value="{{ p.plan_id }}"/>
+      <input name="note" placeholder="Optional note (Mpesa reference, etc.)"
+        style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+      <div style="margin-top:10px;">
+        <button class="btn" type="submit">Request upgrade</button>
+      </div>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card" style="margin-top:14px;">
+  <div class="card-title">Current subscription</div>
+  <p class="muted">Plan: <b>{{ sub.plan_id }}</b> • State: <b>{{ sub.state }}</b></p>
+</div>
+{% endblock %}

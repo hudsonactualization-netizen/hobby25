@@ -1,0 +1,10 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Launch Readiness Checklist</h2>
+<ul>
+{% for k,v in checks.items() %}
+  <li>{{ k }} : {{ "✅" if v else "❌" }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

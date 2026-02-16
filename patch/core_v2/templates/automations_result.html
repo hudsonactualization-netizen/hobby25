@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Automation result</h1>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/automations/new">Run another</a>
+    <a class="btn" href="/admin/automations">Admin</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Status</div>
+  <div class="muted">{{ res.message }}</div>
+  <div class="muted">Mode: <span class="mono">{{ res.mode }}</span></div>
+  {% if res.job_id %}
+    <div class="muted">Job: <span class="mono">#{{ res.job_id }}</span></div>
+  {% endif %}
+</div>
+
+{% if res.output %}
+<div class="card">
+  <div class="card-title">Output</div>
+  <pre class="mono" style="white-space:pre-wrap">{{ res.output | tojson(indent=2) }}</pre>
+</div>
+{% endif %}
+{% endblock %}

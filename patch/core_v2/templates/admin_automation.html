@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Automation</h1>
+    <p class="muted">Rules: when an event happens → run actions automatically.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/admin/automation/new">New rule</a>
+    <a class="btn" href="/app">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Test dispatcher</div>
+  <form method="post" action="/admin/automation/test" class="form">
+    <label class="muted">Event type</label>
+    <input name="event_type" placeholder="e.g. webhook_inbound, payment_recorded, referral_converted" />
+    <label class="muted">Payload JSON</label>
+    <textarea name="payload_json" rows="4" class="mono">{}</textarea>
+    <button class="btn primary" type="submit">Run test</button>
+  </form>
+
+  {% if session._automation_test_result %}
+    <div class="alert" style="margin-top:12px">
+      <b>Last test result:</b>
+      <pre class="mono" style="white-space:pre-wrap">{{ session._automation_test_result }}</pre>
+    </div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <div class="card-title">Rules</div>
+  {% if rules and rules|length %}
+    <table class="table">
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Event</th><th>Action</th><th>Enabled</th><th></th></tr>
+      </thead>
+      <tbody>
+      {% for r in rules %}
+        <tr>
+          <td class="mono">{{ r.rule_id }}</td>
+          <td>{{ r.name }}</td>
+          <td class="mono">{{ r.event_type }}</td>
+          <td class="mono">{{ r.action_type }}</td>
+          <td class="mono">{% if r.enabled %}yes{% else %}no{% endif %}</td>
+          <td>
+            <form method="post" action="/admin/automation/{{ r.rule_id }}/toggle" style="display:inline">
+              <button class="btn" type="submit">{% if r.enabled %}Disable{% else %}Enable{% endif %}</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="muted">No rules yet. Create one.</div>
+  {% endif %}
+</div>
+{% endblock %}

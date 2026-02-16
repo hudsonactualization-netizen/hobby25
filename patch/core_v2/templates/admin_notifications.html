@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Notifications</h1>
+    <p class="muted">Outbox for internal notes, WhatsApp links, and email (SMTP optional).</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/admin/notifications/new">New</a>
+    <a class="btn" href="/app">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Outbox</div>
+  {% if notifs and notifs|length %}
+  <table class="table">
+    <thead>
+      <tr><th>ID</th><th>Channel</th><th>Audience</th><th>Title</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for n in notifs %}
+      <tr>
+        <td class="mono">{{ n.notif_id }}</td>
+        <td class="mono">{{ n.channel }}</td>
+        <td class="mono">{{ n.audience }}</td>
+        <td>{{ n.title }}</td>
+        <td class="mono">{{ n.status }}</td>
+        <td>
+          <form method="post" action="/admin/notifications/{{ n.notif_id }}/send" style="display:inline">
+            <button class="btn" type="submit">Send</button>
+          </form>
+          <form method="post" action="/admin/notifications/{{ n.notif_id }}/retry" style="display:inline">
+            <button class="btn" type="submit">Retry</button>
+          </form>
+        </td>
+      </tr>
+      {% if n.last_error %}
+        <tr><td colspan="6" class="muted">Error: {{ n.last_error }}</td></tr>
+      {% endif %}
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <div class="muted">No notifications yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

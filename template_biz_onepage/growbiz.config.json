@@ -1,0 +1,20 @@
+{
+  "template": "biz-onepage",
+  "version": "v3.0.0",
+  "sections": [
+    "hero",
+    "trust",
+    "services",
+    "about",
+    "hours",
+    "location",
+    "social",
+    "cta",
+    "footer"
+  ],
+  "deployment": {
+    "provider": "vercel_or_netlify",
+    "build": "static",
+    "output_dir": "."
+  }
+}

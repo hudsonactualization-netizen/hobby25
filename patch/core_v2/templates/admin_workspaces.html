@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Workspaces (Admin)</h1>
+    <p class="muted">Tenant registry overview.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/app">Core Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">All workspaces</div>
+  <table class="table">
+    <tr><th>ID</th><th>Name</th><th>Users</th><th>Created</th></tr>
+    {% for w in items %}
+      <tr>
+        <td class="mono">{{ w.id }}</td>
+        <td>{{ w.name }}</td>
+        <td class="mono">{{ w.users }}</td>
+        <td class="mono">{{ w.created_at_utc }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

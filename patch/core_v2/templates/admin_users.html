@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Users & Roles</h1>
+    <p class="muted">Manage access for GrowBiz CoreV2.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Users</div>
+  <div style="overflow:auto;">
+    <table style="width:100%; border-collapse:collapse;">
+      <thead>
+        <tr class="muted">
+          <th style="text-align:left; padding:8px;">Email</th>
+          <th style="text-align:left; padding:8px;">Role</th>
+          <th style="text-align:left; padding:8px;">Created</th>
+          <th style="text-align:left; padding:8px;">Last login</th>
+          <th style="text-align:left; padding:8px;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for u in users %}
+        <tr>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ u.email }}</td>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);"><b>{{ u.role }}</b></td>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ u.created_at_utc or "" }}</td>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">{{ u.last_login_utc or "" }}</td>
+          <td style="padding:8px; border-top:1px solid rgba(255,255,255,.08);">
+            <form method="POST" action="/admin/users/{{ u.email }}/role" style="display:flex; gap:8px; align-items:center;">
+              <select name="role" style="padding:8px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+                <option value="user"  {{ 'selected' if u.role=='user' else '' }}>user</option>
+                <option value="staff" {{ 'selected' if u.role=='staff' else '' }}>staff</option>
+                <option value="admin" {{ 'selected' if u.role=='admin' else '' }}>admin</option>
+              </select>
+              <button class="btn" type="submit">Set</button>
+            </form>
+            <p class="muted" style="margin-top:6px; font-size:12px;">Changing roles requires admin.</p>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

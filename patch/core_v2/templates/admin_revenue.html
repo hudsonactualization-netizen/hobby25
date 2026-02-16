@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Revenue Engine</h2>
+
+<h3>Create Coupon</h3>
+<form method="post" action="/admin/revenue/coupon">
+  Code: <input name="code" required>
+  Discount %: <input name="discount" type="number" required>
+  <button>Create</button>
+</form>
+
+<h3>Coupons</h3>
+<ul>
+{% for c in data.coupons %}
+  <li>{{ c.code }} - {{ c.discount_percent }}%</li>
+{% endfor %}
+</ul>
+
+<h3>Renewals</h3>
+<ul>
+{% for r in data.renewals %}
+  <li>{{ r.slug }} renewed, next due {{ r.next_due }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

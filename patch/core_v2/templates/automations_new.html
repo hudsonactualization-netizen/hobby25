@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Run an automation</h1>
+    <p class="muted">One entrypoint for many GrowBiz services/products.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/">Home</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Automation</div>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <form method="post" class="form">
+    <label class="muted">Automation type</label>
+    <select name="automation_type">
+      <option value="data_to_doc">data_to_doc (light)</option>
+      <option value="invoice_pdf">invoice_pdf (light)</option>
+      <option value="lead_outreach_plan">lead_outreach_plan (light)</option>
+      <option value="starter_site_generate">starter_site_generate (heavy → queued)</option>
+    </select>
+
+    <label class="muted" style="margin-top:10px">Payload JSON</label>
+    <textarea name="payload_json" rows="10" class="mono">{{ sample }}</textarea>
+
+    <button class="btn primary" type="submit">Run</button>
+  </form>
+</div>
+{% endblock %}

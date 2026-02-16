@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>{{ doc.title }}</h1>
+    <p class="muted">Type: <span class="mono">{{ doc.doc_type }}</span> • ID: <span class="mono">{{ doc.doc_id }}</span></p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn primary" href="/docs/{{ doc.doc_id }}/pdf">Download PDF</a>
+    <a class="btn" href="/docs">Back</a>
+  </div>
+</section>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">Fields</div>
+    {% if fields %}
+      <ul class="list">
+      {% for k,v in fields.items() %}
+        <li><b>{{ k }}</b>: {{ v }}</li>
+      {% endfor %}
+      </ul>
+    {% else %}
+      <div class="muted">No fields.</div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-title">Body</div>
+    <div style="white-space:pre-wrap">{{ doc.body_text }}</div>
+  </div>
+</div>
+{% endblock %}

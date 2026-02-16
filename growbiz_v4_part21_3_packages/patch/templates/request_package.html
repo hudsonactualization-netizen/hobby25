@@ -1,0 +1,34 @@
+<!doctype html><html><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request Package — {{ pkg.name }}</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.card{border:1px solid #e5e7eb;border-radius:18px;background:#fff;padding:16px;margin:12px 0}
+input,textarea{width:100%;padding:10px;border-radius:12px;border:1px solid #e5e7eb}
+</style>
+</head><body>
+<div class="container">
+  <h1>Request: {{ pkg.name }}</h1>
+  <p class="muted">{{ pkg.tagline }} — <b>{{ pkg.price }}</b></p>
+
+  <div class="card">
+    <form method="post" action="/request/package/{{ pkg.id }}">
+      <label class="muted">Business name</label>
+      <input name="business_name" placeholder="Secure-Lens" required>
+      <label class="muted" style="margin-top:10px;display:block">WhatsApp number</label>
+      <input name="whatsapp" placeholder="+2547..." required>
+      <label class="muted" style="margin-top:10px;display:block">What do you sell / do?</label>
+      <textarea name="notes" rows="4" placeholder="Describe your services/products and location"></textarea>
+      <button class="btn" style="margin-top:12px">Submit request</button>
+      <a class="btn secondary" href="/pricing">Back</a>
+    </form>
+  </div>
+
+  {% if whatsapp_link %}
+  <div class="card">
+    <h3>Or WhatsApp instantly</h3>
+    <a class="btn" target="_blank" href="{{ whatsapp_link }}?text=I%20want%20the%20{{ pkg.name }}%20package%20for%20my%20business">Chat on WhatsApp</a>
+  </div>
+  {% endif %}
+</div>
+</body></html>

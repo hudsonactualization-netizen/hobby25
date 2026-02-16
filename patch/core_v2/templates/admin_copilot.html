@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Admin Copilot</h1>
+    <p class="muted">Review suggestions and record quick actions.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/admin/security">Security</a>
+    <a class="btn" href="/copilot">User Copilot</a>
+  </div>
+</section>
+
+<div class="grid" style="grid-template-columns: 1fr; gap: 16px;">
+  {% for s in suggestions %}
+  <div class="card">
+    <div class="card-title">{{ s.title }}</div>
+    <p class="muted">Priority: {{ s.priority }} • Type: {{ s.kind }}</p>
+
+    <form method="POST" action="/admin/copilot/action" style="margin-top:10px;">
+      <input type="hidden" name="kind" value="{{ s.kind }}">
+      <input type="hidden" name="url" value="{{ s.suggested_action.url if s.suggested_action.type=='open_url' else '' }}">
+      <label class="muted">Note</label>
+      <input name="note" placeholder="Optional note" style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+      <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+        {% if s.suggested_action.type == "open_url" %}
+          <button class="btn" type="submit">Open & Record</button>
+          <a class="btn" href="{{ s.suggested_action.url }}">Open Only</a>
+        {% else %}
+          <button class="btn" type="submit">Record</button>
+        {% endif %}
+      </div>
+    </form>
+
+    <details style="margin-top:10px;">
+      <summary class="muted">Details</summary>
+      <pre class="mono" style="white-space: pre-wrap;">{{ s.meta | tojson(indent=2) }}</pre>
+    </details>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

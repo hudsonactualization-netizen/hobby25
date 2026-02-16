@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Login • GrowBiz</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head><body>
+<header class="topbar"><div class="container">
+  <div class="title">GrowBiz Login</div>
+  <div class="small">Control Panel</div>
+</div></header>
+<main class="container">
+  <section class="card">
+    <h2>Sign in</h2>
+    {% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+    <form method="post" class="row" style="flex-direction:column;gap:10px;align-items:stretch">
+      <input name="email" placeholder="Email" required />
+      <input name="password" placeholder="Password" type="password" required />
+      <button class="btn" type="submit">Login</button>
+    </form>
+  </section>
+</main>
+</body></html>

@@ -1,0 +1,63 @@
+<!doctype html><html><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publish Jobs — Admin</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.card{border:1px solid #e5e7eb;border-radius:16px;padding:14px;margin:10px 0;background:#fff}
+.k{font-size:12px;color:#6b7280}
+.v{font-weight:600}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;background:#f3f4f6}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head><body>
+<div class="container">
+  <h1>Publish Jobs (Admin)</h1>
+  <p class="muted">Registry only (Part 20.1). Publishing automation comes in Part 20.2+.</p>
+
+  <div class="card">
+    <form method="get" action="/admin/publish/jobs">
+      <label class="k">Filter status (optional)</label><br>
+      <input name="status" value="{{ status_filter }}" placeholder="queued / publishing / pending_dns / live / failed" style="width:100%;padding:10px;border-radius:12px;border:1px solid #e5e7eb">
+      <button class="btn" style="margin-top:10px">Apply</button>
+      <a class="btn secondary" href="/admin">Back</a>
+    </form>
+  </div>
+
+  {% for j in jobs %}
+    <div class="card">
+      <div class="row">
+        <div>
+          <div class="k">Site</div>
+          <div class="v">{{ j.site_slug }}</div>
+          <div class="k">Business</div>
+          <div>{{ j.business_name or "-" }}</div>
+          <div class="k" style="margin-top:6px">Client token</div>
+          <div style="word-break:break-all">{{ j.client_token or "-" }}</div>
+        </div>
+        <div>
+          <div class="k">Status</div>
+          <div class="badge">{{ j.status }}</div>
+          <div class="k" style="margin-top:6px">Updated</div>
+          <div>{{ j.updated_at_utc }}</div>
+        </div>
+      </div>
+      <div class="k" style="margin-top:10px">Detail</div>
+      <div>{{ j.status_detail or "-" }}</div>
+      <div class="k" style="margin-top:10px">Target</div>
+      <div>{{ j.target }}{% if j.custom_domain %} · {{ j.custom_domain }}{% endif %}</div>
+      <div class="k" style="margin-top:10px">Source</div>
+      <div style="word-break:break-all">{{ j.source_path }}</div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn secondary" href="/admin/publish/job/{{ j.id }}">Open</a>
+        {% if j.client_token %}
+          <a class="btn" href="/c/{{ j.client_token }}/publish" target="_blank">Open client publish page</a>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+
+  {% if not jobs %}
+    <div class="card"><b>No jobs yet.</b> Generate a site (Part 19) then queue publish from admin.</div>
+  {% endif %}
+</div>
+</body></html>

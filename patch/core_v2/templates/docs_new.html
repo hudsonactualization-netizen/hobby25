@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>New document</h1>
+    <p class="muted">Fill the fields once — export a professional PDF.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/docs">Back</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Create</div>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <form method="post" class="form">
+    <label class="muted">Type</label>
+    <select name="doc_type">
+      <option value="quote">Quote</option>
+      <option value="proposal">Proposal</option>
+      <option value="contract">Contract</option>
+      <option value="letter">Letter</option>
+      <option value="doc" selected>Document</option>
+    </select>
+
+    <label class="muted" style="margin-top:10px">Title</label>
+    <input name="title" value="Business Document" />
+
+    <label class="muted" style="margin-top:10px">Client name (optional)</label>
+    <input name="client_name" placeholder="Client or business name" />
+
+    <label class="muted" style="margin-top:10px">Fields (JSON)</label>
+    <textarea name="fields_json" rows="6" class="mono">{{ sample_fields }}</textarea>
+
+    <label class="muted" style="margin-top:10px">Body text</label>
+    <textarea name="body_text" rows="8">{{ sample_body }}</textarea>
+
+    <button class="btn primary" type="submit">Create</button>
+  </form>
+</div>
+{% endblock %}

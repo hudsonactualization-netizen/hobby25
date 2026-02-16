@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Booking • {{ row.id }}</h1>
+    <p class="muted">{{ row.business_name }} • {{ row.service_name }}</p>
+  </div>
+  <div class="hero-actions">
+    {% if row.wa_share_link %}
+      <a class="btn primary" href="{{ row.wa_share_link }}">Notify owner on WhatsApp</a>
+    {% endif %}
+    <a class="btn" href="/book">Admin list</a>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-title">Customer</div>
+    <div>{{ row.customer_name }}</div>
+    <div class="muted tiny">{{ row.customer_phone }}</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Requested time</div>
+    <div class="big">{{ row.preferred_time }}</div>
+    <div class="muted">{{ row.preferred_date }}</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Status</div>
+    <div class="big">{{ row.status }}</div>
+    <div class="muted tiny">Updated: {{ row.updated_at_utc }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Notes</div>
+  <div class="muted">{{ row.notes or "—" }}</div>
+</div>
+
+<div class="card">
+  <div class="card-title">Update status (admin)</div>
+  <form method="post" class="form">
+    <div class="row">
+      <select name="status">
+        {% for s in ["pending","confirmed","done","canceled"] %}
+          <option value="{{ s }}" {% if row.status==s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="row">
+      <button class="btn primary" type="submit">Save</button>
+      <a class="btn" href="/book">Back</a>
+    </div>
+    <div class="muted tiny">This is simple early-phase (no login). We’ll lock it with auth later.</div>
+  </form>
+</div>
+{% endblock %}

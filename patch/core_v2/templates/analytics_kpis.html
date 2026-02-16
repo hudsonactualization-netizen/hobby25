@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>KPIs</h1>
+    <p class="muted">Derived metrics from system data.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span> • Scope: <span class="mono">{{ kpis.scope }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/analytics">Back</a>
+    <a class="btn" href="/analytics/events">Events</a>
+  </div>
+</section>
+
+<div class="grid-3">
+  <div class="card">
+    <div class="card-title">Activity score</div>
+    <div class="big">{{ kpis.activity_score }}</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Events (total)</div>
+    <div class="big">{{ kpis.events_total }}</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Events (7 days)</div>
+    <div class="big">{{ kpis.events_last_7d }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Totals</div>
+  <ul class="list">
+    <li><b>Documents</b>: {{ kpis.documents_total }}</li>
+    <li><b>Invoices</b>: {{ kpis.invoices_total }}</li>
+    <li><b>Leads</b>: {{ kpis.leads_total }}</li>
+    <li><b>Bookings</b>: {{ kpis.bookings_total }}</li>
+    {% if role == "admin" %}
+      <li><b>Users</b>: {{ kpis.users_total }}</li>
+    {% endif %}
+  </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+<footer class="mt-16 border-t border-[{{ theme.colors.border }}]">
+  <div class="mx-auto max-w-6xl px-4 py-10 grid gap-6 md:grid-cols-3">
+    <div>
+      <div class="font-bold text-lg">{{ business.business_name }}</div>
+      <div class="mt-2 text-sm text-[{{ theme.colors.muted }}]">{{ business.tagline }}</div>
+    </div>
+    <div class="text-sm">
+      <div class="font-semibold mb-2">Contact</div>
+      <div><a class="underline" href="{{ business.whatsapp_link }}">WhatsApp</a></div>
+      {% if business.phone %}<div class="mt-1"><a class="underline" href="tel:{{ business.phone }}">{{ business.phone }}</a></div>{% endif %}
+      {% if business.address %}<div class="mt-1 text-[{{ theme.colors.muted }}]">{{ business.address }}</div>{% endif %}
+    </div>
+    <div class="text-sm">
+      <div class="font-semibold mb-2">Hours</div>
+      <div class="text-[{{ theme.colors.muted }}]">{{ business.hours }}</div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-6xl px-4 pb-10 text-xs text-[{{ theme.colors.muted }}]">
+    {% if business.powered_by %}Powered by {{ business.powered_by }}{% endif %}
+  </div>
+</footer>

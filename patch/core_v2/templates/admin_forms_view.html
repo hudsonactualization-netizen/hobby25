@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Submission #{{ item.id }}</h1>
+    <p class="muted"><code>{{ item.site_slug }}</code> • {{ item.form_type }} • {{ item.created_at_utc }}</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/admin/forms">Back to inbox</a>
+  </div>
+</section>
+
+<div class="grid" style="grid-template-columns:1fr; gap:12px;">
+  <div class="card">
+    <h3>Contact</h3>
+    <div class="muted">Name: <b>{{ item.name }}</b></div>
+    <div class="muted">Phone: <b>{{ item.phone }}</b></div>
+    <div class="muted">Email: <b>{{ item.email }}</b></div>
+    <hr style="border:0; border-top:1px solid rgba(255,255,255,.08); margin:12px 0;">
+    <pre style="white-space:pre-wrap;">{{ item.message }}</pre>
+  </div>
+
+  <div class="card">
+    <h3>Triage</h3>
+    <form method="POST" action="/admin/forms/{{ item.id }}/status">
+      <label class="muted">Status</label>
+      <select name="status">
+        {% for s in ['new','triage','contacted','booked','closed','spam'] %}
+          <option value="{{ s }}" {% if item.status==s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+      <label class="muted" style="display:block; margin-top:10px;">Note</label>
+      <textarea name="note" rows="3" placeholder="Internal note...">{{ item.status_note }}</textarea>
+      <div style="margin-top:10px;">
+        <button class="btn" type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Raw payload</h3>
+    <pre style="white-space:pre-wrap;">{{ item.payload | tojson(indent=2) }}</pre>
+  </div>
+</div>
+{% endblock %}

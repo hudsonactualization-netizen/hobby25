@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Plans</h1>
+    <p class="muted">Edit plan pricing/limits. (Admin only to save.)</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/admin/billing">Billing</a>
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px;">
+{% for p in plans %}
+  <div class="card">
+    <div class="card-title">{{ p.plan_id }}</div>
+    <form method="POST" action="/admin/plans/save" style="margin-top:10px;">
+      <input type="hidden" name="plan_id" value="{{ p.plan_id }}"/>
+      <label class="muted">Name</label>
+      <input name="name" value="{{ p.name }}"
+        style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+      <div style="height:8px;"></div>
+
+      <label class="muted">Price (KES)</label>
+      <input name="price_kes" value="{{ p.price_kes }}"
+        style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+      <div style="height:8px;"></div>
+
+      <label class="muted">Billing period</label>
+      <input name="billing_period" value="{{ p.billing_period }}"
+        style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+      <div style="height:8px;"></div>
+
+      <label class="muted"><input type="checkbox" name="is_public" value="1" {{ 'checked' if p.is_public else '' }}/> Public</label>
+      <div style="height:8px;"></div>
+
+      <label class="muted">Features (key: value per line)</label>
+      <textarea name="features" rows="5"
+        style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">{% for k,v in p.features.items() %}{{ k }}: {{ v }}
+{% endfor %}</textarea>
+
+      <label class="muted">Limits (key: value per line)</label>
+      <textarea name="limits" rows="5"
+        style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">{% for k,v in p.limits.items() %}{{ k }}: {{ v }}
+{% endfor %}</textarea>
+
+      <div style="margin-top:10px;">
+        <button class="btn" type="submit">Save plan</button>
+      </div>
+    </form>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

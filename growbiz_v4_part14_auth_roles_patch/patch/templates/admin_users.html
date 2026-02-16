@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Users • GrowBiz</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+<header class="topbar"><div class="container">
+  <div class="title">Users <span class="badge">Admin only</span></div>
+  <div class="small"><a href="/admin" style="color:inherit">Back</a> • <a href="/logout" style="color:inherit">Logout</a></div>
+</div></header>
+
+<main class="container">
+  <section class="card">
+    <h2>Create user</h2>
+    {% if msg %}<div class="alert ok">{{ msg }}</div>{% endif %}
+    {% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+    <form method="post" class="row" style="flex-direction:column;align-items:flex-start">
+      <label>Email</label><input name="email" type="email" required placeholder="staff@yourdomain.com"/>
+      <label>Role</label>
+      <select name="role"><option value="staff">staff</option><option value="admin">admin</option></select>
+      <label>Temp password</label><input name="password" required placeholder="Give them this once"/>
+      <button class="btn" type="submit">Create</button>
+    </form>
+    <p class="small muted">Tip: create staff users, not admin.</p>
+  </section>
+
+  <section class="card">
+    <h2>All users</h2>
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th>ID</th><th>Email</th><th>Role</th><th>Active</th><th>Created</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td class="small">#{{ u["id"] }}</td>
+            <td>{{ u["email"] }}</td>
+            <td class="small">{{ u["role"] }}</td>
+            <td class="small">{{ "yes" if u["is_active"] else "no" }}</td>
+            <td class="small">{{ u["created_at_utc"] }}</td>
+            <td>
+              {% if u["is_active"] %}
+              <form method="post" action="/admin/users/disable" style="margin:0">
+                <input type="hidden" name="user_id" value="{{ u['id'] }}"/>
+                <button class="btn ghost" type="submit">Disable</button>
+              </form>
+              {% else %}
+              <form method="post" action="/admin/users/enable" style="margin:0">
+                <input type="hidden" name="user_id" value="{{ u['id'] }}"/>
+                <button class="btn ghost" type="submit">Enable</button>
+              </form>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body></html>

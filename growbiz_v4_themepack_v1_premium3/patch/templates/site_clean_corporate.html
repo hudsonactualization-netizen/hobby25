@@ -1,0 +1,70 @@
+<!doctype html>
+    <html lang="{{ meta.lang }}">
+    <head>
+      {% include 'partials/head_common.html' %}
+      <script type="application/ld+json">{{ meta.schema_json }}</script>
+    </head>
+    <body class="bg-[{{ theme.colors.bg }}] text-[{{ theme.colors.text }}]">
+      {% include 'partials/sticky_whatsapp.html' %}
+
+      <!-- Top bar -->
+      <header class="sticky top-0 z-40 backdrop-blur bg-[{{ theme.colors.bg_alpha }}] border-b border-[{{ theme.colors.border }}]">
+        <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
+          <a href="#top" class="font-bold tracking-tight">{{ business.business_name }}</a>
+          <nav class="hidden md:flex items-center gap-6 text-sm">
+            <a class="hover:underline" href="#services">Services</a>
+            {% if catalog.enabled %}<a class="hover:underline" href="#catalog">Catalog</a>{% endif %}
+            {% if gallery.enabled %}<a class="hover:underline" href="#gallery">Gallery</a>{% endif %}
+            <a class="hover:underline" href="#map">Location</a>
+            <a class="hover:underline" href="#reviews">Reviews</a>
+          </nav>
+          <a href="{{ business.whatsapp_link }}" class="inline-flex rounded-xl px-4 py-2 bg-[{{ theme.colors.primary }}] text-white font-semibold hover:opacity-95">WhatsApp</a>
+        </div>
+      </header>
+
+      <!-- Hero -->
+      <main id="top" class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+
+<div class="grid gap-10 md:grid-cols-2 items-start">
+  <div>
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">{{ business.headline }}</h1>
+    <p class="mt-4 text-[{{ theme.colors.muted }}] text-lg">{{ business.subheadline }}</p>
+    <ul class="mt-6 space-y-2 text-sm">
+      {% for b in business.bullets %}
+      <li class="flex gap-2"><span class="mt-1 h-2 w-2 rounded-full bg-[{{ theme.colors.primary }}]"></span><span>{{ b }}</span></li>
+      {% endfor %}
+    </ul>
+    <div class="mt-6 flex flex-col sm:flex-row gap-3">
+      <a href="{{ business.whatsapp_link }}" class="inline-flex rounded-xl px-5 py-3 bg-[{{ theme.colors.primary }}] text-white font-semibold hover:opacity-95 justify-center">Get a quote</a>
+      <a href="#map" class="inline-flex rounded-xl px-5 py-3 border border-[{{ theme.colors.border }}] hover:bg-[{{ theme.colors.surface2 }}] justify-center">Visit us</a>
+    </div>
+  </div>
+  <div class="rounded-2xl border border-[{{ theme.colors.border }}] bg-[{{ theme.colors.surface }}] p-6 shadow-sm">
+    <div class="font-semibold">Quick info</div>
+    <div class="mt-3 grid gap-3 text-sm">
+      <div class="rounded-xl border border-[{{ theme.colors.border }}] bg-[{{ theme.colors.surface2 }}] p-4">
+        <div class="text-[{{ theme.colors.muted }}]">Hours</div>
+        <div class="font-semibold">{{ business.hours }}</div>
+      </div>
+      <div class="rounded-xl border border-[{{ theme.colors.border }}] bg-[{{ theme.colors.surface2 }}] p-4">
+        <div class="text-[{{ theme.colors.muted }}]">WhatsApp</div>
+        <div class="font-semibold">Tap the button to chat</div>
+      </div>
+      <div class="rounded-xl border border-[{{ theme.colors.border }}] bg-[{{ theme.colors.surface2 }}] p-4">
+        <div class="text-[{{ theme.colors.muted }}]">Location</div>
+        <div class="font-semibold">{{ business.location_short }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </main>
+
+      {% include 'partials/section_services.html' %}
+      {% if catalog.enabled %}{% include 'partials/section_catalog.html' %}{% endif %}
+      {% if gallery.enabled %}{% include 'partials/section_gallery.html' %}{% endif %}
+      {% include 'partials/section_reviews.html' %}
+      {% include 'partials/section_map.html' %}
+      {% include 'partials/footer_common.html' %}
+    </body>
+    </html>

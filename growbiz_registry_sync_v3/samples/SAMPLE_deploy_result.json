@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-02-07T12:00:00Z",
+  "provider": "vercel",
+  "site_path": "sites/CL-0001-amigos-kinyozi-nailbar",
+  "deploy_url": "https://example.vercel.app",
+  "notes": "Sample only",
+  "registry_pasteback": {
+    "client_id": "CL-0001",
+    "site_id": "ST-0001",
+    "deploy_provider": "vercel",
+    "deploy_url": "https://example.vercel.app",
+    "domain_status": "pending",
+    "ssl_status": "pending",
+    "last_deployed_at": "2026-02-07T12:00:00Z",
+    "build_status": "deployed"
+  },
+  "provider_details": {}
+}

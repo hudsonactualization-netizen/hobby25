@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Audit • GrowBiz</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head><body>
+<header class="topbar"><div class="container">
+  <div class="title">Audit Log</div>
+  <div class="small"><a href="/admin" style="color:inherit">Back</a> • <a href="/logout" style="color:inherit">Logout</a></div>
+</div></header>
+<main class="container">
+  <section class="card">
+    <h2>Latest events</h2>
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th>ID</th><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead>
+        <tbody>
+          {% for e in events %}
+          <tr>
+            <td class="small">#{{ e["id"] }}</td>
+            <td class="small">{{ e["created_at_utc"] }}</td>
+            <td class="small">{{ e["actor_email"] or "client" }}</td>
+            <td class="small"><span class="badge">{{ e["action"] }}</span></td>
+            <td class="small">{% if e["entity_type"] and e["entity_id"] %}{{ e["entity_type"] }} #{{ e["entity_id"] }}{% else %}{{ e["entity_type"] or "" }}{% endif %}</td>
+            <td class="small">{{ e["details"] or "" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body></html>

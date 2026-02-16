@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-title">Add Lead</div>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <form method="post" class="form">
+    <div class="row"><label>Name *</label><input name="name" placeholder="Person or business owner" /></div>
+
+    <div class="items-row">
+      <div><label>Phone</label><input name="phone" placeholder="+2547..." /></div>
+      <div><label>WhatsApp</label><input name="whatsapp" placeholder="+2547..." /></div>
+    </div>
+
+    <div class="row"><label>Email</label><input name="email" placeholder="name@email.com" /></div>
+    <div class="row"><label>Business</label><input name="business" placeholder="Business name" /></div>
+    <div class="items-row">
+      <div><label>Category</label><input name="category" placeholder="e.g., salon, hardware, restaurant" /></div>
+      <div><label>Location</label><input name="location" placeholder="e.g., Nairobi, Eldoret" /></div>
+    </div>
+    <div class="row"><label>Pain point (optional)</label><input name="pain_point" placeholder="What problem do they have?" /></div>
+    <div class="row"><label>Notes (optional)</label><textarea name="notes" rows="3"></textarea></div>
+
+    <div class="row">
+      <button class="btn primary" type="submit">Save</button>
+      <a class="btn" href="/leads">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Async Tasks</h2>
+<p>Worker runs in a separate process. Heavy tasks only execute inside maintenance window (Policies).</p>
+<table style="width:100%; border-collapse:collapse">
+<tr>
+  <th>ID</th><th>Kind</th><th>Heavy</th><th>Status</th><th>Attempts</th><th>Next Run</th><th>Last Error</th><th>Actions</th>
+</tr>
+{% for t in tasks %}
+<tr>
+  <td>{{ t.id }}</td>
+  <td>{{ t.kind }}</td>
+  <td>{{ 'yes' if t.heavy else 'no' }}</td>
+  <td>{{ t.status }}</td>
+  <td>{{ t.attempts }}</td>
+  <td>{{ t.next_run_at_utc }}</td>
+  <td><pre style="white-space:pre-wrap;max-width:420px">{{ t.last_error }}</pre></td>
+  <td>
+    <form method="post" action="/admin/tasks/{{ t.id }}/requeue" style="display:inline">
+      <button type="submit">Requeue</button>
+    </form>
+    <form method="post" action="/admin/tasks/{{ t.id }}/cancel" style="display:inline">
+      <button type="submit">Cancel</button>
+    </form>
+  </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

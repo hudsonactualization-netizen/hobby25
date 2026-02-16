@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-title">Create Invoice / Quotation</div>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+
+  <form method="post" class="form">
+    <div class="row">
+      <label>Type</label>
+      <select name="doc_type">
+        <option value="invoice">Invoice</option>
+        <option value="quote">Quotation</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label>Business name</label>
+      <input name="business_name" placeholder="e.g., SecureLens" />
+      <div class="hint">Shown on the PDF header.</div>
+    </div>
+
+    <div class="row">
+      <label>WhatsApp number (optional)</label>
+      <input name="whatsapp" placeholder="+2547..." />
+      <div class="hint">Used to create a WhatsApp share button.</div>
+    </div>
+
+    <div class="row">
+      <label>Customer name</label>
+      <input name="customer_name" placeholder="Customer / Client name" />
+    </div>
+
+    <div class="row">
+      <label>Customer phone (optional)</label>
+      <input name="customer_phone" placeholder="+2547..." />
+    </div>
+
+    <hr class="line" />
+
+    <div class="card-title">Items</div>
+    <div class="hint">Fill at least 1 item. Qty and price are numbers.</div>
+
+    {% for i in range(1,9) %}
+    <div class="items-row">
+      <input name="item_{{i}}_name" placeholder="Item {{i}} (e.g., Haircut)" />
+      <input name="item_{{i}}_qty" placeholder="Qty" value="1" />
+      <input name="item_{{i}}_price" placeholder="Price" value="0" />
+    </div>
+    {% endfor %}
+
+    <div class="row">
+      <label>Notes (optional)</label>
+      <textarea name="notes" rows="3" placeholder="Payment terms, thanks, etc."></textarea>
+    </div>
+
+    <div class="row">
+      <button class="btn primary" type="submit">Generate PDF</button>
+      <a class="btn" href="/invoices">Cancel</a>
+    </div>
+
+    <div class="muted tiny">
+      Free watermark: {{ "ON" if watermark else "OFF" }} (admin can change in settings.json)
+    </div>
+  </form>
+</div>
+{% endblock %}

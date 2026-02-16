@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>GrowBiz Payments v3 (Lite)</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="title">GrowBiz Payments <span class="badge">v3 Lite</span></div>
+      <div class="small">Local admin home</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Client payment links (sample)</h2>
+      <p class="muted">Share the client link so they can submit payment confirmations.</p>
+      <div class="list">
+        {% for c in cfg.clients %}
+          <div class="item">
+            <div>
+              <div class="b">{{ c.business_name }}</div>
+              <div class="small muted">Client ID: {{ c.client_id }}</div>
+            </div>
+            <a class="btn ghost" href="/p/{{ c.token }}">Open payment form</a>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Admin</h2>
+      <div class="row">
+        <a class="btn" href="/admin">Manage payments & subscriptions</a>
+        <a class="btn ghost" href="/admin/export_payments_csv">Export payments CSV</a>
+        <a class="btn ghost" href="/admin/export_subscriptions_csv">Export subscriptions CSV</a>
+      </div>
+      <p class="small muted">Optional registry sync: <code>python sync_payments_to_registry.py --registry "GrowBiz_v3_Client_Registry_Template.xlsx"</code></p>
+    </section>
+  </main>
+</body>
+</html>

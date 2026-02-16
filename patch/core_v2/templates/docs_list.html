@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Documents</h1>
+    <p class="muted">Generate proposals, contracts, letters, and more — instantly.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn primary" href="/docs/new">New document</a>
+    <a class="btn" href="/app">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Recent</div>
+  {% if docs and docs|length %}
+    <table class="table">
+      <thead><tr><th>ID</th><th>Title</th><th>Type</th><th>Created</th></tr></thead>
+      <tbody>
+      {% for d in docs %}
+        <tr>
+          <td class="mono"><a href="/docs/{{ d.doc_id }}">{{ d.doc_id }}</a></td>
+          <td>{{ d.title }}</td>
+          <td class="mono">{{ d.doc_type }}</td>
+          <td class="mono">{{ d.created_at_utc }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="muted">No documents yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

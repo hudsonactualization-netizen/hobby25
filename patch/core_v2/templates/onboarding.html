@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Welcome to GrowBiz</h1>
+    <p class="muted">Tell us a bit about your business so we can tailor the tools.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/">Skip</a>
+  </div>
+</section>
+
+<div class="card" style="max-width:700px;">
+  <div class="card-title">Business onboarding</div>
+  {% if error %}<p style="color:#ffb4b4;">{{ error }}</p>{% endif %}
+  <form method="POST" action="/onboarding" style="margin-top:10px;">
+    <label class="muted">Business name</label>
+    <input name="business_name" required value="{{ p.business_name or '' }}" placeholder="e.g. SecureLens"
+      style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+    <div style="height:10px;"></div>
+
+    <label class="muted">WhatsApp (phone or link)</label>
+    <input name="whatsapp" value="{{ p.whatsapp or '' }}" placeholder="+2547... or https://wa.me/2547..."
+      style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+    <div style="height:10px;"></div>
+
+    <label class="muted">Category / Industry</label>
+    <input name="category" value="{{ p.category or '' }}" placeholder="e.g. Security services, Salon, Construction"
+      style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+    <div style="height:10px;"></div>
+
+    <label class="muted">Primary goal</label>
+    <select name="primary_goal"
+      style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit;">
+      {% set g = p.primary_goal or '' %}
+      <option value="" {{ 'selected' if g=='' else '' }}>Choose…</option>
+      <option value="website" {{ 'selected' if g=='website' else '' }}>Get a modern website</option>
+      <option value="leads" {{ 'selected' if g=='leads' else '' }}>Get more leads</option>
+      <option value="invoices" {{ 'selected' if g=='invoices' else '' }}>Generate invoices/quotes</option>
+      <option value="booking" {{ 'selected' if g=='booking' else '' }}>Bookings & scheduling</option>
+      <option value="all" {{ 'selected' if g=='all' else '' }}>All tools</option>
+    </select>
+
+    <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn" type="submit">Save & continue</button>
+      <a class="btn" href="/">Not now</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

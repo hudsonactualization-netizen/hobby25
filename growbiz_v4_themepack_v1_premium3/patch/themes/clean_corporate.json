@@ -1,0 +1,22 @@
+{
+  "id": "clean_corporate",
+  "meta_theme_color": "#f8fafc",
+  "colors": {
+    "bg": "#f8fafc",
+    "bg_alpha": "rgba(248,250,252,0.75)",
+    "text": "#0f172a",
+    "muted": "#475569",
+    "primary": "#2563eb",
+    "ring": "#93c5fd",
+    "border": "#e2e8f0",
+    "surface": "#ffffff",
+    "surface2": "#f1f5f9",
+    "gradient_from": "#2563eb",
+    "gradient_to": "#a855f7"
+  },
+  "fonts": {
+    "google_font_url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap",
+    "sans_family_css": "'Inter', ui-sans-serif, system-ui",
+    "sans_family_js": "['Inter','ui-sans-serif','system-ui']"
+  }
+}

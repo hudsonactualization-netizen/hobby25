@@ -1,0 +1,26 @@
+<!doctype html><html><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Website — Preview</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div class="max-w-xl mx-auto p-4">
+    <h1 class="text-2xl font-bold">Preview & Generate</h1>
+    <p class="mt-2 text-slate-600">If it looks good, generate the downloadable website bundle.</p>
+
+    <div class="mt-4 grid gap-3">
+      <a class="rounded-2xl border bg-white p-4 hover:bg-slate-100" href="{{ preview_url }}" target="_blank">
+        <div class="font-semibold">Open preview in new tab</div>
+        <div class="text-sm text-slate-600">{{ preview_url }}</div>
+      </a>
+    </div>
+
+    <form class="mt-6 grid gap-3" method="post" action="/free/site/generate">
+      {% for k,v in payload.items() %}
+        <input type="hidden" name="{{ k }}" value="{{ v|e }}">
+      {% endfor %}
+      <button class="rounded-2xl bg-emerald-600 text-white font-semibold py-3">Generate bundle</button>
+      <a class="rounded-2xl border bg-white py-3 text-center" href="/free/site/start">Start over</a>
+    </form>
+  </div>
+</body></html>

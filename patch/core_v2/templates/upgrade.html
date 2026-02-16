@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Upgrade</h1>
+    <p class="muted">Unlock more credits + premium delivery.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/app">Back</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Choose a plan</div>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <form method="post" class="form">
+    {% for p in plans %}
+      <label class="row" style="display:block;margin:12px 0">
+        <input type="radio" name="plan" value="{{ p.name }}" />
+        <b>{{ p.name }}</b>
+        {% if not hide_prices %}
+          <span class="muted"> — {{ p.price }}</span>
+        {% endif %}
+        <div class="muted">{{ p.desc }}</div>
+      </label>
+    {% endfor %}
+    <button class="btn primary" type="submit">Continue</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="card-title">Payment instructions</div>
+  <div class="muted" style="white-space:pre-wrap">{{ (settings.payments or {}).instructions or "" }}</div>
+</div>
+{% endblock %}

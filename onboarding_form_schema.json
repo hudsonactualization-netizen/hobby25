@@ -1,0 +1,157 @@
+{
+  "form_name": "GrowBiz Online \u2013 Client Onboarding (v3)",
+  "fields": [
+    {
+      "key": "business_name",
+      "type": "short_text",
+      "required": true
+    },
+    {
+      "key": "industry",
+      "type": "dropdown",
+      "required": true,
+      "options": [
+        "Beauty",
+        "Food",
+        "Retail",
+        "Construction",
+        "Education",
+        "Health",
+        "Transport",
+        "Professional Services",
+        "Other"
+      ]
+    },
+    {
+      "key": "country",
+      "type": "dropdown",
+      "required": true,
+      "options": [
+        "Kenya",
+        "Uganda",
+        "Tanzania",
+        "Rwanda",
+        "Other"
+      ]
+    },
+    {
+      "key": "city",
+      "type": "short_text",
+      "required": true
+    },
+    {
+      "key": "contact_name",
+      "type": "short_text",
+      "required": true
+    },
+    {
+      "key": "whatsapp",
+      "type": "phone",
+      "required": true
+    },
+    {
+      "key": "email",
+      "type": "email",
+      "required": false
+    },
+    {
+      "key": "package_tier",
+      "type": "dropdown",
+      "required": true,
+      "options": [
+        "Starter",
+        "Standard",
+        "Premium"
+      ]
+    },
+    {
+      "key": "mode",
+      "type": "multiple_choice",
+      "required": true,
+      "options": [
+        "client-owned",
+        "growbiz-managed"
+      ]
+    },
+    {
+      "key": "logo",
+      "type": "file_upload",
+      "required": false
+    },
+    {
+      "key": "brand_colors",
+      "type": "short_text",
+      "required": false
+    },
+    {
+      "key": "tagline",
+      "type": "short_text",
+      "required": false
+    },
+    {
+      "key": "about",
+      "type": "long_text",
+      "required": true
+    },
+    {
+      "key": "services",
+      "type": "long_text",
+      "required": true
+    },
+    {
+      "key": "pricing",
+      "type": "long_text",
+      "required": false
+    },
+    {
+      "key": "hours",
+      "type": "short_text",
+      "required": true
+    },
+    {
+      "key": "address",
+      "type": "short_text",
+      "required": false
+    },
+    {
+      "key": "map_link",
+      "type": "url",
+      "required": false
+    },
+    {
+      "key": "facebook",
+      "type": "url",
+      "required": false
+    },
+    {
+      "key": "instagram",
+      "type": "url",
+      "required": false
+    },
+    {
+      "key": "tiktok",
+      "type": "url",
+      "required": false
+    },
+    {
+      "key": "primary_cta",
+      "type": "dropdown",
+      "required": true,
+      "options": [
+        "WhatsApp",
+        "Call",
+        "Book"
+      ]
+    },
+    {
+      "key": "deadline",
+      "type": "date",
+      "required": false
+    },
+    {
+      "key": "terms_ack",
+      "type": "checkbox",
+      "required": true
+    }
+  ]
+}

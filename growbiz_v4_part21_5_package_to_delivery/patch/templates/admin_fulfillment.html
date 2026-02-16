@@ -1,0 +1,43 @@
+<!doctype html><html><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fulfillment — Admin</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.card{border:1px solid #e5e7eb;border-radius:18px;background:#fff;padding:16px;margin:12px 0}
+.k{font-size:12px;color:#6b7280}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;background:#f3f4f6}
+</style>
+</head><body>
+<div class="container">
+  <h1>Auto Fulfillment</h1>
+  <p class="muted">Shows recent package requests and what the system generated/queued.</p>
+
+  {% for r in reqs %}
+    <div class="card">
+      <div class="k">Request</div>
+      <div><b>{{ r.id }}</b> — {{ r.created_at_utc }} — <span class="badge">{{ r.package_id }}</span></div>
+
+      <div class="k" style="margin-top:8px">Business</div>
+      <div>{{ r.business_name }}</div>
+
+      <div class="k" style="margin-top:8px">Auto result</div>
+      {% if r.auto_slug %}
+        <div><b>Slug:</b> {{ r.auto_slug }}</div>
+        <div><b>Job:</b> #{{ r.auto_job_id }}</div>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn secondary" href="/admin/publish/jobs">Publish jobs</a>
+          <a class="btn" target="_blank" href="/pub/{{ r.auto_slug }}/">Open published (local)</a>
+        </div>
+      {% else %}
+        <div class="muted">No auto result recorded (older request or auto failed).</div>
+      {% endif %}
+    </div>
+  {% endfor %}
+
+  {% if not reqs %}
+    <div class="card"><b>No package requests yet.</b></div>
+  {% endif %}
+
+  <a class="btn secondary" href="/admin">Back</a>
+</div>
+</body></html>

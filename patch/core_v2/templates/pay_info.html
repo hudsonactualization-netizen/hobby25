@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>{{ settings.payments.title }}</h1>
+    <p class="muted">Manual-first payments (M-Pesa / phone). Approval is done by admin.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn primary" href="/pay/submit">Submit payment proof</a>
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Instructions</div>
+  <pre class="pre">{{ settings.payments.instructions }}</pre>
+</div>
+
+<div class="card">
+  <div class="card-title">Pricing</div>
+  {% if settings.pricing.hide_pricing_until_value %}
+    <div class="muted">Pricing is shown after you experience value (upgrade prompts appear inside tools).</div>
+  {% else %}
+    <div class="table">
+      <div class="trow thead"><div>Plan</div><div>Price</div><div>Notes</div></div>
+      {% for p in settings.pricing.plans %}
+      <div class="trow"><div><b>{{ p.name }}</b></div><div class="mono">{{ p.price }}</div><div class="muted">{{ p.desc }}</div></div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

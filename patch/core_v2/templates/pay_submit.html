@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Submit payment proof</h1>
+    <p class="muted">Enter your email + transaction code so we can verify.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/pay">Payment instructions</a>
+    <a class="btn" href="/">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Payment proof</div>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <form method="post" class="form">
+    <div class="row"><label>Email *</label><input name="email" placeholder="you@email.com" /></div>
+    <div class="row"><label>Amount</label><input name="amount" placeholder="e.g. 500" /></div>
+    <div class="row"><label>Method</label><input name="method" placeholder="M-Pesa / Bank / Card" /></div>
+    <div class="row"><label>Transaction code *</label><input name="tx_code" placeholder="e.g. QAB12CDE34" /></div>
+    <div class="row"><label>Related (optional)</label><input name="related" value="{{ related or '' }}" placeholder="Invoice ID or package name" /></div>
+    <div class="row"><label>Note</label><input name="note" placeholder="Anything helpful..." /></div>
+    <div class="row">
+      <button class="btn primary" type="submit">Submit</button>
+      <a class="btn" href="/pay">Back</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

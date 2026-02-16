@@ -1,0 +1,51 @@
+<!doctype html><html><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request Submitted</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.card{border:1px solid #e5e7eb;border-radius:18px;background:#fff;padding:16px;margin:12px 0}
+.k{font-size:12px;color:#6b7280}
+code{background:#f3f4f6;padding:2px 6px;border-radius:8px}
+</style>
+</head><body>
+<div class="container">
+  <h1>✅ Request submitted</h1>
+  <p class="muted">We saved your request. If auto-fulfillment is enabled, your starter site and publish job will be generated automatically.</p>
+
+  <div class="card">
+    <div class="k">Request</div>
+    <div><b>ID:</b> {{ req.id }}</div>
+    <div><b>Package:</b> {{ req.package_id }}</div>
+    <div><b>Business:</b> {{ req.business_name }}</div>
+  </div>
+
+  <div class="card">
+    <div class="k">Auto-fulfillment</div>
+    {% if req.auto_error %}
+      <div><b>Status:</b> ❌ failed</div>
+      <div class="muted" style="margin-top:8px">{{ req.auto_error }}</div>
+    {% elif req.auto_slug and req.auto_job_id %}
+      <div><b>Status:</b> ✅ generated</div>
+      <div><b>Slug:</b> <code>{{ req.auto_slug }}</code></div>
+      <div><b>Publish job:</b> #{{ req.auto_job_id }}</div>
+
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn secondary" href="/admin/publish/jobs">View publish jobs</a>
+        <a class="btn secondary" href="/admin/publish/run">Run publisher</a>
+        <a class="btn" target="_blank" href="/pub/{{ req.auto_slug }}/">Open published (local)</a>
+      </div>
+    {% else %}
+      <div><b>Status:</b> ⏳ not yet shown</div>
+      <div class="muted" style="margin-top:8px">
+        If you don't see <code>auto_slug</code> and <code>auto_job_id</code>, the automation may still be running
+        or the template wasn't showing the fields previously.
+      </div>
+    {% endif %}
+  </div>
+
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn secondary" href="/pricing">Back to packages</a>
+    <a class="btn secondary" href="/admin">Admin</a>
+  </div>
+</div>
+</body></html>

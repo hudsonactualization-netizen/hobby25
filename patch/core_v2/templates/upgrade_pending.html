@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Upgrade pending</h1>
+    <p class="muted">Complete payment then return to your dashboard.</p>
+    <p class="muted tiny">Build: <span class="mono">{{ build_id }}</span></p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="/app">Dashboard</a>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-title">Selected plan</div>
+  <div><b>{{ chosen }}</b></div>
+  {% if pay_id %}
+    <div class="muted">Payment request ID: <span class="mono">{{ pay_id }}</span></div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <div class="card-title">Instructions</div>
+  <div class="muted" style="white-space:pre-wrap">{{ (settings.payments or {}).instructions or "" }}</div>
+</div>
+{% endblock %}
